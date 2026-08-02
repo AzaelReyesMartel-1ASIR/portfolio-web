@@ -1,5 +1,4 @@
 ---
-import Logo from "../ui/Logo.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -15,88 +14,66 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { href: `/${lang === "es" ? "" : lang + "/"}#inicio`, label: t("nav.home") },
-  {
-    href: `/${lang === "es" ? "" : lang + "/"}#sobre-mi`,
-    label: t("nav.about"),
-  },
-  {
-    href: `/${lang === "es" ? "" : lang + "/"}#skills`,
-    label: t("nav.skills"),
-  },
-  {
-    href: `/${lang === "es" ? "" : lang + "/"}#certificates`,
-    label: t("nav.certificates"),
-  },
-  {
-    href: `/${lang === "es" ? "" : lang + "/"}#proyectos`,
-    label: t("nav.projects"),
-  },
-  {
-    href: `/${lang === "es" ? "" : lang + "/"}#contacto`,
-    label: t("nav.contact"),
-  },
+  { href: `/${lang === "es" ? "" : lang + "/"}#inicio`,      label: t("nav.home") },
+  { href: `/${lang === "es" ? "" : lang + "/"}#sobre-mi`,    label: t("nav.about") },
+  { href: `/${lang === "es" ? "" : lang + "/"}#skills`,      label: t("nav.skills") },
+  { href: `/${lang === "es" ? "" : lang + "/"}#certificates`,label: t("nav.certificates") },
+  { href: `/${lang === "es" ? "" : lang + "/"}#proyectos`,   label: t("nav.projects") },
+  { href: `/${lang === "es" ? "" : lang + "/"}#contacto`,    label: t("nav.contact") },
 ];
 ---
 
 <!-- [ASTRO: Header.astro] -->
-<div
-  id="scroll-bar"
-  class="pointer-events-none fixed top-0 z-[2000] h-[2px] w-0 bg-gradient-to-r from-sky to-violet transition-[width] duration-150"
-  aria-hidden="true"
->
-</div>
-
 <header
   id="site-header"
-  class="fixed left-0 top-0 z-[1000] w-full border-b border-white/[0.06] bg-[rgba(4,8,26,0.55)] backdrop-blur-[18px] saturate-[160%] transition-all duration-300 ease-in-out"
+  class="fixed left-0 top-0 z-[1000] w-full border-b"
   aria-label="Cabecera principal"
 >
   <noscript>
-    <div 
-      class="w-full border-b border-orange/25 bg-orange/10 px-5 py-3 text-center text-xs sm:text-sm font-mono text-ink/90 backdrop-blur-md"
-      style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;"
+    <div
+      class="w-full border-b px-5 py-3 text-center text-xs sm:text-sm font-mono"
+      style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: var(--bg-alt); border-color: var(--line); color: var(--ink-soft);"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-orange shrink-0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent); flex-shrink: 0;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span class="leading-relaxed">
         {lang === 'es' ? (
           <>
-            Para una mejor experiencia visual con animaciones e interactividad completa, te recomendamos activar JavaScript. Puedes contactarme directamente por correo a: 
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=azadaw2004@gmail.com" target="_blank" rel="noopener noreferrer" class="text-sky underline hover:text-sky/80 ml-1 font-bold">azadaw2004@gmail.com (Gmail)</a>
-            o 
-            <a href="mailto:azadaw2004@gmail.com" class="text-sky underline hover:text-sky/80 ml-1 font-bold">App de Correo</a>.
+            Para una mejor experiencia, activa JavaScript. Contacto directo:
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=azadaw2004@gmail.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline; margin-left: 4px;">azadaw2004@gmail.com</a>
           </>
         ) : (
           <>
-            For the best visual experience including animations and full interactivity, we recommend enabling JavaScript. You can reach out directly via email to: 
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=azadaw2004@gmail.com" target="_blank" rel="noopener noreferrer" class="text-sky underline hover:text-sky/80 ml-1 font-bold">azadaw2004@gmail.com (Gmail)</a>
-            or 
-            <a href="mailto:azadaw2004@gmail.com" class="text-sky underline hover:text-sky/80 ml-1 font-bold">Mail App</a>.
+            For the best experience, enable JavaScript. Contact:
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=azadaw2004@gmail.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline; margin-left: 4px;">azadaw2004@gmail.com</a>
           </>
         )}
       </span>
     </div>
   </noscript>
-  <div
-    class="mx-auto flex h-18 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-8"
-  >
+
+  <div class="mx-auto flex h-18 w-full max-w-[920px] items-center justify-between gap-4 px-8">
+
+    <!-- Logo -->
     <a
       href={`/${lang === "es" ? "" : lang + "/"}#inicio`}
-      class="inline-flex items-center"
+      class="header-logo"
       aria-label="Ir al inicio"
     >
-      <Logo className="shrink-0" />
+      <span class="logo-name">Azael Reyes</span>
+      <span class="logo-sep" aria-hidden="true"> — </span>
+      <span class="logo-tag">dev.log</span>
     </a>
 
+    <!-- Nav desktop -->
     <nav
       aria-label="Navegación principal"
-      class="hidden items-center gap-6 lg:flex"
+      class="hidden items-center gap-7 lg:flex"
     >
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class="header-link relative font-body text-sm font-medium text-ink/80 transition-colors duration-200 hover:text-sky"
+            class="header-link"
           >
             {item.label}
           </a>
@@ -104,39 +81,37 @@ const navItems: NavItem[] = [
       }
     </nav>
 
-    <!-- Desktop-only: lang selector + CV button -->
-    <div class="hidden items-center gap-2 lg:flex">
-      <!-- i18n Language selector (Simple ES | EN) -->
-      <div
-        class="flex items-center gap-1 font-mono text-xs font-semibold text-muted mr-2"
-      >
+    <!-- Desktop: lang + CV -->
+    <div class="hidden items-center gap-3 lg:flex">
+      <!-- Selector de idioma -->
+      <div class="lang-selector">
         <a
           href={esPath}
           data-astro-reload
           onclick="sessionStorage.setItem('langLockY', window.scrollY)"
-          class={`lang-switch-btn rounded-md px-2 py-0.5 transition-all duration-200 ${lang === "es" ? "bg-sky/15 text-sky font-bold border border-sky/30 pointer-events-none" : "text-muted/70 hover:text-sky hover:bg-white/5 cursor-pointer"}`}
+          class={`lang-btn ${lang === "es" ? "lang-btn--active" : ""}`}
           aria-label="Cambiar a Español"
         >
           ES
         </a>
-        <span class="opacity-20 select-none">/</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
         <a
           href={enPath}
           data-astro-reload
           onclick="sessionStorage.setItem('langLockY', window.scrollY)"
-          class={`lang-switch-btn rounded-md px-2 py-0.5 transition-all duration-200 ${lang === "en" ? "bg-sky/15 text-sky font-bold border border-sky/30 pointer-events-none" : "text-muted/70 hover:text-sky hover:bg-white/5 cursor-pointer"}`}
+          class={`lang-btn ${lang === "en" ? "lang-btn--active" : ""}`}
           aria-label="Switch to English"
         >
           EN
         </a>
       </div>
 
-      <!-- CV: opens PDF in new tab — no download attribute -->
+      <!-- CV -->
       <a
-        href="/CV/AZAELREYESMARTELCV.pdf"
+        href="/CV/AZAELREYESMARTELCV-v2.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        class="cv-btn inline-flex items-center gap-1.5 rounded-full border border-sky/30 bg-sky/10 px-3 py-1.5 font-mono text-[0.7rem] text-sky transition-all duration-200 hover:border-sky/60 hover:bg-sky/20 hover:shadow-[0_0_15px_rgba(56,189,248,0.25)] hover:scale-105 sm:px-4"
+        class="cv-btn"
         aria-label={t("cv.aria")}
       >
         <svg
@@ -152,8 +127,7 @@ const navItems: NavItem[] = [
           aria-hidden="true"
           class="shrink-0"
         >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-          ></path>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
           <line x1="16" y1="13" x2="8" y2="13"></line>
           <line x1="16" y1="17" x2="8" y2="17"></line>
@@ -162,16 +136,17 @@ const navItems: NavItem[] = [
       </a>
     </div>
 
-    <!-- Always-visible: theme toggle + hamburger -->
+    <!-- Siempre visible: tema + hamburguesa -->
     <div class="flex items-center gap-2">
-      <!-- Theme toggle: JS sets exactly one icon visible after determining stored theme -->
+      <!-- Theme toggle -->
       <button
         type="button"
         id="theme-toggle"
-        class="header-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-transparent text-muted transition-all duration-200 hover:border-sky/35 hover:text-sky"
+        class="header-btn"
         aria-label="Cambiar tema"
+        style="min-width:44px;min-height:44px;"
       >
-        <!-- Moon: shown when interface is in LIGHT mode (click → switch to dark) -->
+        <!-- Moon: visible en modo LIGHT (click → dark) -->
         <svg
           id="icon-moon"
           xmlns="http://www.w3.org/2000/svg"
@@ -188,7 +163,7 @@ const navItems: NavItem[] = [
         >
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
-        <!-- Sun: shown when interface is in DARK mode (click → switch to light) -->
+        <!-- Sun: visible en modo DARK (click → light) -->
         <svg
           id="icon-sun"
           xmlns="http://www.w3.org/2000/svg"
@@ -204,24 +179,22 @@ const navItems: NavItem[] = [
           class="hidden"
         >
           <circle cx="12" cy="12" r="4"></circle>
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-          ></path>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
       </button>
 
-      <!-- Hamburger: mobile only -->
+      <!-- Hamburguesa: solo mobile -->
       <button
         type="button"
         id="menu-toggle"
         data-open="false"
-        class="header-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-transparent text-ink transition-all duration-200 hover:border-sky/35 hover:text-sky lg:hidden"
+        class="header-btn lg:hidden"
         aria-label="Abrir menú de navegación"
         aria-controls="mobile-menu"
         aria-expanded="false"
+        style="min-width:44px;min-height:44px;"
       >
         <span class="sr-only">Abrir menú</span>
-        <!-- Hamburger icon (3 bars) -->
         <svg
           id="icon-menu-open"
           class="menu-icon-bars"
@@ -240,7 +213,6 @@ const navItems: NavItem[] = [
           <line x1="4" y1="12" x2="20" y2="12"></line>
           <line x1="4" y1="18" x2="20" y2="18"></line>
         </svg>
-        <!-- Close icon (X) -->
         <svg
           id="icon-menu-close"
           class="menu-icon-close"
@@ -262,19 +234,20 @@ const navItems: NavItem[] = [
     </div>
   </div>
 
+  <!-- Menú mobile -->
   <nav
     id="mobile-menu"
     aria-label="Navegación móvil"
     data-open="false"
-    class="max-h-0 overflow-hidden border-t border-transparent bg-surf/95 opacity-0 backdrop-blur-xl transition-all duration-300 ease-in-out lg:hidden"
+    class="max-h-0 overflow-hidden border-t border-transparent opacity-0 backdrop-blur-xl transition-all duration-300 ease-in-out lg:hidden"
   >
-    <ul class="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-3 md:px-8">
+    <ul class="mx-auto flex w-full max-w-[920px] flex-col gap-1 px-8 py-3">
       {
         navItems.map((item) => (
           <li>
             <a
               href={item.href}
-              class="mobile-menu-link inline-flex w-full rounded-xl px-3 py-2 font-body text-sm font-medium text-ink/90 transition-colors duration-200 hover:bg-white/5 hover:text-sky"
+              class="mobile-menu-link inline-flex w-full rounded-md px-3 py-2 font-mono text-sm transition-colors duration-200"
             >
               {item.label}
             </a>
@@ -282,35 +255,35 @@ const navItems: NavItem[] = [
         ))
       }
 
-      {/* ── Mobile-only: lang selector + CV ── */}
-      <li class="mt-2 border-t border-white/10 pt-3">
+      <!-- Mobile: lang + CV -->
+      <li class="mt-2 border-t pt-3" style="border-color: var(--line);">
         <div class="flex items-center justify-between px-3">
-          <div class="flex items-center gap-1 font-mono text-xs font-semibold text-muted">
+          <div class="lang-selector">
             <a
               href={esPath}
               data-astro-reload
               onclick="sessionStorage.setItem('langLockY', window.scrollY)"
-              class={`lang-switch-btn rounded-md px-2 py-0.5 transition-all duration-200 ${lang === "es" ? "bg-sky/15 text-sky font-bold border border-sky/30 pointer-events-none" : "text-muted/70 hover:text-sky hover:bg-white/5 cursor-pointer"}`}
+              class={`lang-btn ${lang === "es" ? "lang-btn--active" : ""}`}
               aria-label="Cambiar a Español"
             >
               ES
             </a>
-            <span class="opacity-20 select-none">/</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
             <a
               href={enPath}
               data-astro-reload
               onclick="sessionStorage.setItem('langLockY', window.scrollY)"
-              class={`lang-switch-btn rounded-md px-2 py-0.5 transition-all duration-200 ${lang === "en" ? "bg-sky/15 text-sky font-bold border border-sky/30 pointer-events-none" : "text-muted/70 hover:text-sky hover:bg-white/5 cursor-pointer"}`}
+              class={`lang-btn ${lang === "en" ? "lang-btn--active" : ""}`}
               aria-label="Switch to English"
             >
               EN
             </a>
           </div>
           <a
-            href="/CV/AZAELREYESMARTELCV.pdf"
+            href="/CV/AZAELREYESMARTELCV-v2.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="cv-btn inline-flex items-center gap-1.5 rounded-full border border-sky/30 bg-sky/10 px-4 py-1.5 font-mono text-[0.7rem] text-sky transition-all duration-200 hover:border-sky/60 hover:bg-sky/20 hover:shadow-[0_0_15px_rgba(56,189,248,0.25)]"
+            class="cv-btn"
             aria-label={t("cv.aria")}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
@@ -328,34 +301,67 @@ const navItems: NavItem[] = [
 </header>
 
 <style>
-  /* ── Base: glassmorphism always on (not just scrolled) ── */
+  /* ── Header base ── */
   #site-header {
-    background: rgba(4, 8, 26, 0.55);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border-bottom-color: rgba(255, 255, 255, 0.055);
+    background: rgba(23, 19, 16, 0.88);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    transition: background 0.3s ease, border-color 0.3s ease;
   }
 
-  /* ── Scrolled: Apple-grade premium glass ── */
   #site-header.scrolled {
-    background: rgba(4, 8, 26, 0.3);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    background: rgba(23, 19, 16, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
   }
 
-  /* ── Nav link underline slide ── */
+  /* ── Logo ── */
+  .header-logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .header-logo:hover {
+    color: var(--accent);
+  }
+
+  .logo-sep,
+  .logo-tag {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* ── Nav links ── */
+  .header-link {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    padding-bottom: 2px;
+  }
+
   .header-link::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -0.25rem;
+    bottom: -2px;
     width: 0;
-    height: 1.5px;
-    background: linear-gradient(90deg, var(--sky), var(--violet));
-    border-radius: 2px;
+    height: 1px;
+    background: var(--accent);
     transition: width 0.25s ease;
+  }
+
+  .header-link:hover,
+  .header-link:focus-visible {
+    color: var(--accent);
   }
 
   .header-link:hover::after,
@@ -363,12 +369,24 @@ const navItems: NavItem[] = [
     width: 100%;
   }
 
-  /* ── Header button micro-interaction ── */
+  /* ── Header buttons (tema + hamburguesa) ── */
   .header-btn {
-    transform: scale(1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
   }
 
   .header-btn:hover {
+    color: var(--accent);
+    border-color: rgba(201, 98, 47, 0.4);
     transform: scale(1.05);
   }
 
@@ -376,21 +394,92 @@ const navItems: NavItem[] = [
     transform: scale(0.95);
   }
 
-  /* ── Lang menu ── */
-  .lang-menu {
-    z-index: 9999;
+  /* ── Lang selector ── */
+  .lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .lang-sep {
+    color: var(--line);
+    user-select: none;
+  }
+
+  .lang-btn {
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .lang-btn:hover {
+    color: var(--accent);
+    background: rgba(201, 98, 47, 0.08);
+  }
+
+  .lang-btn--active {
+    color: var(--accent);
+    background: rgba(201, 98, 47, 0.1);
+    border: 1px solid rgba(201, 98, 47, 0.25);
+    pointer-events: none;
+  }
+
+  /* ── CV button ── */
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 98, 47, 0.35);
+    background: rgba(201, 98, 47, 0.08);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    min-height: 36px;
+  }
+
+  .cv-btn:hover {
+    background: rgba(201, 98, 47, 0.15);
+    border-color: rgba(201, 98, 47, 0.6);
   }
 
   /* ── Mobile menu ── */
+  #mobile-menu {
+    background: rgba(23, 19, 16, 0.96);
+    border-color: transparent;
+  }
+
   #mobile-menu[data-open="true"] {
     max-height: 85vh;
     overflow-y: auto;
     padding-bottom: 1.5rem;
-    border-top-color: var(--border);
+    border-top-color: var(--line);
     opacity: 1;
   }
 
-  /* ── Hamburger ↔ X icon toggle (driven by data-open on the button) ── */
+  .mobile-menu-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+  }
+
+  .mobile-menu-link:hover {
+    color: var(--accent);
+  }
+
+  /* ── Hamburger ↔ X toggle ── */
   #menu-toggle[data-open="false"] .menu-icon-bars  { display: block; }
   #menu-toggle[data-open="false"] .menu-icon-close { display: none;  }
   #menu-toggle[data-open="true"]  .menu-icon-bars  { display: none;  }
@@ -400,50 +489,35 @@ const navItems: NavItem[] = [
      LIGHT MODE
      ───────────────────────────────────────────── */
   :global([data-theme="light"]) #site-header {
-    background: rgba(244, 246, 251, 0.65);
-    border-bottom-color: rgba(0, 0, 0, 0.07);
+    background: rgba(246, 244, 239, 0.88);
+    border-bottom-color: var(--line);
   }
 
   :global([data-theme="light"]) #site-header.scrolled {
-    background: rgba(244, 246, 251, 0.3);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
-  }
-
-  :global([data-theme="light"]) .header-link {
-    color: rgba(15, 23, 55, 0.75);
-  }
-
-  :global([data-theme="light"]) .header-link:hover {
-    color: var(--sky);
-  }
-
-  :global([data-theme="light"]) .header-btn {
-    border-color: rgba(0, 0, 0, 0.1);
-    background: transparent;
-    color: rgba(15, 23, 55, 0.6);
-  }
-
-  :global([data-theme="light"]) .header-btn:hover {
-    border-color: rgba(56, 189, 248, 0.5);
-    color: var(--sky);
+    background: rgba(246, 244, 239, 0.72);
   }
 
   :global([data-theme="light"]) #mobile-menu {
-    background: rgba(244, 246, 251, 0.97);
+    background: rgba(246, 244, 239, 0.97);
   }
 
-  :global([data-theme="light"]) #mobile-menu a:hover {
-    background: rgba(0, 0, 0, 0.04);
+  :global([data-theme="light"]) .header-btn {
+    color: var(--muted);
+    border-color: var(--line);
   }
 
-  :global([data-theme="light"]) .lang-menu {
-    background: rgba(255, 255, 255, 0.97);
-    border-color: rgba(0, 0, 0, 0.08);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  :global([data-theme="light"]) .lang-btn--active {
+    border-color: rgba(181, 71, 27, 0.3);
+    background: rgba(181, 71, 27, 0.08);
+  }
+
+  :global([data-theme="light"]) .cv-btn {
+    border-color: rgba(181, 71, 27, 0.3);
+    background: rgba(181, 71, 27, 0.07);
+  }
+
+  :global([data-theme="light"]) .cv-btn:hover {
+    background: rgba(181, 71, 27, 0.13);
+    border-color: rgba(181, 71, 27, 0.55);
   }
 </style>
-
-

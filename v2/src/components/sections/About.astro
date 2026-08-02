@@ -1,370 +1,174 @@
 ---
-import { TIMELINE_ITEMS, type TimelineItem } from "../../data/timeline";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-interface Props {}
+// Textos del bio — directos, no via locale para no inflar el JSON
+// (los párrafos largos no se traducen palabra a palabra — el i18n
+//  cubre UI strings; el bio narrativo es suficientemente estable)
+const bioES = [
+  "Diseño y mantengo sistemas donde la estabilidad de la infraestructura importa tanto como el código. Combino Linux, redes, Docker y servicios backend para entregar soluciones reales en entornos exigentes.",
+  "En entorno profesional he trabajado despliegues PHP/Laravel con arquitectura N-Tier en AWS, cubriendo el ciclo completo: Local → QA → Preproducción → Producción, con Docker y GitLab/Jira.",
+  "Mi objetivo es seguir creciendo como ingeniero orientado a backend y plataformas: sistemas más robustos, mantenibles y preparados para escalar.",
+];
 
-const {} = Astro.props as Props;
+const bioEN = [
+  "I design and maintain systems where infrastructure stability matters as much as the code itself. I combine Linux, networking, Docker and backend services to deliver real solutions in demanding environments.",
+  "Professionally I have worked on PHP/Laravel deployments with N-Tier architecture on AWS, covering the full cycle: Local → QA → Pre-production → Production, using Docker and GitLab/Jira.",
+  "My goal is to keep growing as a backend and platform engineer: more robust, maintainable and scalable systems.",
+];
 
-const featuredTimeline: readonly TimelineItem[] = TIMELINE_ITEMS.filter(
-  (item) =>
-    item.nodeType === "experience" ||
-    item.id === "asir-2022-2024" ||
-    item.id === "daw-2024-2026",
-);
+const bio = lang === "es" ? bioES : bioEN;
 ---
 
 <!-- [ASTRO: About.astro] -->
 <section
   id="sobre-mi"
-  aria-label={t('about.aria')}
-  class="px-6 py-28 md:px-10 lg:px-14"
+  aria-label={lang === "es" ? "Sección sobre mí" : "About section"}
+  class="about-section cut-section"
 >
-  <div class="mx-auto w-full max-w-6xl">
-    <div class="mb-10 space-y-4">
-      <p
-        class="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-sky reveal"
-      >
-        {t('about.label')}
-      </p>
-      <h2
-        class="max-w-4xl font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight text-ink reveal rd1"
-      >
-        {t('about.heading')}
-        <span class="grad-text">{t('about.heading.em')}</span>
-      </h2>
-    </div>
+  <div class="wrap">
 
-    <div class="about-bento-grid">
-      <article
-        class="about-bento-card bento-bio reveal rd1"
-        aria-label={t('about.bio.aria')}
-      >
-        <h3 class="font-display text-xl text-ink">
-          {t('about.bio.title')}
-        </h3>
-        <div class="mt-5 space-y-4 text-[0.96rem] leading-7 text-muted">
-          <p class="reveal rd1">
-            {t('about.bio.p1')}
-          </p>
-          <p class="reveal rd2">
-            {t('about.bio.p2')}
-          </p>
-          <p class="reveal rd3">
-            {t('about.bio.p3')}
-          </p>
+    <div class="section-label">{t('about.section-label')}</div>
+    <h2>{t('about.heading')}</h2>
+
+    <div class="about-grid">
+
+      <!-- Col izquierda: texto biográfico -->
+      <div class="about-bio">
+        {bio.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <!-- Col derecha: stack tabla monoespaciada -->
+      <div class="about-stack">
+        <div class="section-label stack-label">
+          {t('skills.section-label')}
         </div>
-      </article>
-
-      <article
-        class="about-bento-card bento-stats reveal rd2"
-        aria-label={t('about.stats.aria')}
-      >
-        <h3 class="font-display text-lg text-ink">{t('about.stats.title')}</h3>
-        <div class="mt-5 grid grid-cols-2 gap-3">
-          <div class="stat-tile">
-            <p class="font-display text-3xl text-sky">
-              <span
-                class="js-counter"
-                data-target="3"
-                data-prefix=""
-                data-suffix="+">3+</span
-              >
-            </p>
-            <p
-              class="mt-1 font-mono text-[0.72rem] uppercase tracking-wide text-muted"
-            >
-              {t('about.stats.projects')}
-            </p>
+        <div class="stack-list" role="list">
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Backend" : "Backend"}</span>
+            <span>Laravel, PHP, PostgreSQL</span>
           </div>
-          <div class="stat-tile">
-            <p class="font-display text-3xl text-violet">
-              <span
-                class="js-counter"
-                data-target="2"
-                data-prefix=""
-                data-suffix="">2</span
-              >
-            </p>
-            <p
-              class="mt-1 font-mono text-[0.72rem] uppercase tracking-wide text-muted"
-            >
-              {t('about.stats.degrees')}
-            </p>
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Sistemas" : "Systems"}</span>
+            <span>Linux, Docker, Nginx</span>
           </div>
-          <div class="stat-tile">
-            <p class="font-display text-3xl text-green">
-              <span
-                class="js-counter"
-                data-target="100"
-                data-prefix=""
-                data-suffix="%">100%</span
-              >
-            </p>
-            <p
-              class="mt-1 font-mono text-[0.72rem] uppercase tracking-wide text-muted"
-            >
-              {t('about.stats.commitment')}
-            </p>
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Cloud" : "Cloud"}</span>
+            <span>AWS EC2, Cloudflare Workers</span>
           </div>
-          <div class="stat-tile">
-            <p class="font-display text-3xl text-orange">{t('about.stats.coffee.val')}</p>
-            <p
-              class="mt-1 font-mono text-[0.72rem] uppercase tracking-wide text-muted"
-            >
-              {t('about.stats.coffee')}
-            </p>
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Redes" : "Networks"}</span>
+            <span>TCP/IP, SSL/TLS, VPN, firewalls</span>
+          </div>
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Frontend" : "Frontend"}</span>
+            <span>Astro, React, Tailwind</span>
+          </div>
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{lang === "es" ? "Control" : "Version ctrl"}</span>
+            <span>Git, GitHub, GitLab</span>
           </div>
         </div>
-      </article>
+      </div>
 
-      <article
-        class="about-bento-card bento-focus reveal rd2"
-        aria-label={t('about.focus.aria')}
-      >
-        <h3 class="font-display text-lg text-ink">{t('about.focus.title')}</h3>
-        <ul class="mt-5 space-y-3 text-sm text-muted">
-          <li class="focus-item">
-            <span
-              class="focus-dot bg-sky shadow-[0_0_10px_rgba(56,189,248,0.55)]"
-            ></span>
-            {t('about.focus.li1')}
-          </li>
-          <li class="focus-item">
-            <span
-              class="focus-dot bg-violet shadow-[0_0_10px_rgba(167,139,250,0.55)]"
-            ></span>
-            {t('about.focus.li2')}
-          </li>
-          <li class="focus-item">
-            <span
-              class="focus-dot bg-green shadow-[0_0_10px_rgba(52,211,153,0.55)]"
-            ></span>
-            {t('about.focus.li3')}
-          </li>
-        </ul>
-      </article>
-
-      <article
-        class="about-bento-card bento-timeline reveal rd3"
-        aria-label={t('about.timeline.aria')}
-      >
-        <h3 class="font-display text-lg text-ink">{t('about.timeline.title')}</h3>
-        <div class="timeline-container mt-5">
-          {
-            featuredTimeline.map((item) => (
-              <div class="timeline-row">
-                <span class="timeline-dot" />
-                <p class="flex items-center font-mono text-[0.72rem] uppercase tracking-wide text-sky">
-                  {item.id === "certifications-active" ? t('timeline.certifications-active.yearLabel') : item.yearLabel}
-                  <svg
-                    class="rezero-timeline-clock ml-2 inline-block h-3.5 w-3.5 text-violet opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-dasharray="2 3"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <line x1="12" y1="12" x2="12" y2="6" />
-                  </svg>
-                </p>
-                <p class="mt-1 text-sm font-semibold text-ink">{t(`timeline.${item.id}.role` as any)}</p>
-                <p class="text-xs text-muted">
-                  {(item.organization === "CIFP Villa de Agüimes" || item.organization === "Bitbox SL" || item.organization === "Empire Systems" || item.organization === "Cloud Canary Services") ? item.organization : t(`timeline.${item.id}.organization` as any)} · {t(`timeline.${item.id}.period` as any)}
-                </p>
-                {item.details.length > 0 && (
-                  <ul class="mt-2 flex flex-wrap gap-2">
-                    {item.details.slice(0, 3).map((_detail, dIndex) => (
-                      <li class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[0.68rem] text-muted">
-                        {t(`timeline.${item.id}.detail.${dIndex}` as any)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))
-          }
-        </div>
-      </article>
     </div>
   </div>
 </section>
 
 <style>
-  .about-bento-grid {
+  .about-section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Section label estilo // Sobre mí */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    margin: 0 0 40px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* Grid de dos columnas: texto + stack */
+  .about-grid {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "bio bio stats"
-      "focus timeline timeline";
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
   }
 
-  .about-bento-card {
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: rgba(12, 21, 48, 0.72);
-    padding: 1.25rem;
-    backdrop-filter: blur(8px);
+  /* Bio: párrafos en --ink-soft */
+  .about-bio p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0 0 16px;
   }
 
-  .bento-bio {
-    grid-area: bio;
+  .about-bio p:last-child {
+    margin-bottom: 0;
   }
 
-  .bento-stats {
-    grid-area: stats;
+  /* Stack: label encima de la tabla */
+  .stack-label {
+    margin-bottom: 8px;
   }
 
-  .bento-focus {
-    grid-area: focus;
+  /* Tabla monoespaciada del stack */
+  .stack-list {
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
 
-  .bento-timeline {
-    grid-area: timeline;
-  }
-
-  .stat-tile {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.02);
-    padding: 0.75rem;
-    min-height: 90px;
-  }
-
-  .focus-item {
+  .stack-row {
     display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    line-height: 1.45;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
   }
 
-  .focus-dot {
-    margin-top: 0.32rem;
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 999px;
+  .stack-row:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .stack-cat {
+    color: var(--muted);
     flex-shrink: 0;
   }
 
-  /* ── git-log timeline ── */
-  .timeline-container {
-    position: relative;
-    padding-left: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  /* Vertical gradient line anchored to container */
-  .timeline-container::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 12px;
-    bottom: 12px;
-    width: 1.5px;
-    background: linear-gradient(
-      to bottom,
-      var(--sky),
-      var(--violet),
-      transparent
-    );
-    border-radius: 99px;
-  }
-
-  .timeline-row {
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
-    background: rgba(4, 8, 26, 0.45);
-    padding: 0.8rem 0.8rem 0.8rem 0.9rem;
-    transition: border-color 0.22s ease;
-  }
-
-  .timeline-row:hover {
-    border-color: rgba(56, 189, 248, 0.28);
-  }
-
-  /* Dot that sits on the vertical line */
-  .timeline-dot {
-    position: absolute;
-    left: -1.65rem;
-    top: 0.85rem;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg, #04081a);
-    border: 2px solid var(--sky);
-    box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
-    z-index: 2;
-    transition: box-shadow 0.22s ease;
-  }
-
-  .timeline-row:hover .timeline-dot {
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
-  }
-
-  @media (max-width: 1080px) {
-    .about-bento-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "bio bio"
-        "stats focus"
-        "timeline timeline";
-    }
-  }
-
-  @media (max-width: 768px) {
-    .about-bento-grid {
+  /* Mobile: una columna */
+  @media (max-width: 680px) {
+    .about-grid {
       grid-template-columns: 1fr;
-      grid-template-areas:
-        "bio"
-        "stats"
-        "focus"
-        "timeline";
+      gap: 40px;
     }
-  }
 
-  /* ── Light mode overrides ── */
-  :global([data-theme="light"]) .about-bento-card {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.09);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-    backdrop-filter: none;
-  }
-
-  :global([data-theme="light"]) .stat-tile {
-    background: rgba(0, 0, 0, 0.025);
-    border-color: rgba(0, 0, 0, 0.07);
-  }
-
-  :global([data-theme="light"]) .timeline-row {
-    background: rgba(248, 249, 253, 0.95);
-    border-color: rgba(0, 0, 0, 0.07);
-  }
-
-  :global([data-theme="light"]) .timeline-dot {
-    background: var(--surf);
-  }
-  /* Re:Zero clock animation */
-  @keyframes rewind-time {
-    from {
-      transform: rotate(0deg);
+    .wrap {
+      padding: 0 24px;
     }
-    to {
-      transform: rotate(-360deg);
-    }
-  }
-
-  .rezero-timeline-clock {
-    transform-origin: center;
-    animation: rewind-time 8s linear infinite;
-    flex-shrink: 0;
   }
 </style>

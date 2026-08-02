@@ -1,42 +1,66 @@
 {
   "nav": {
-    "inicio":    "Inicio",
-    "sobre-mi":  "Sobre mí",
-    "skills":    "Skills",
-    "proyectos": "Proyectos",
-    "contacto":  "Contacto"
+    "home":         "Inicio",
+    "sobre-mi":     "Sobre mí",
+    "skills":       "Stack",
+    "certificates": "Certificaciones",
+    "projects":     "Proyectos",
+    "proyectos":    "Proyectos",
+    "contacto":     "Contacto",
+    "contact":      "Contacto"
   },
   "hero": {
-    "whoami":    "$ whoami",
-    "available": "Open to work",
-    "tagline":   "B2B & Teams",
-    "freelance": "Freelance Open"
+    "aria":        "Sección principal",
+    "kicker":      "Abierto a colaboraciones freelance y oportunidades full-time",
+    "h1-line1":    "Construyo infraestructura",
+    "h1-em":       "no se cae",
+    "lede":        "Técnico Superior en DAW y ASIR. Backend con Laravel, contenerización con Docker y arquitecturas N-Tier pensadas para producción, no para demo.",
+    "meta-loc":    "Las Palmas de Gran Canaria",
+    "meta-proj":   "3+ proyectos reales",
+    "meta-tit":    "2 titulaciones técnicas",
+    "meta-stack":  "Laravel · Docker · PostgreSQL",
+    "photo": {
+      "aria":      "Fotografía de Azael Reyes",
+      "alt-dark":  "Azael Reyes Martel — foto formal (modo oscuro)",
+      "alt-light": "Azael Reyes Martel — foto formal (modo claro)"
+    }
   },
   "about": {
-    "section-label": "// sobre-mi.ts",
-    "heading":        "Donde la infraestructura se encuentra con el código",
+    "section-label": "// Sobre mí",
+    "heading":        "Infraestructura antes que interfaz",
     "profile-title":  "Perfil SysAdmin + Backend orientado a producción"
   },
   "skills": {
-    "section-label": "// skills.ts",
-    "heading":        "Stack técnico listo para producción y escalado"
+    "section-label": "// Stack técnico",
+    "heading":        "Stack técnico listo para producción"
   },
   "projects": {
-    "section-label": "// projects.ts",
-    "heading":        "Proyectos con foco en arquitectura real y ejecución",
-    "view-code":      "Ver código"
+    "section-label": "// Proyectos",
+    "heading":        "Trabajo centrado en arquitectura real",
+    "view-code":      "Ver código →",
+    "view-demo":      "Ver demo →",
+    "view-case":      "Ver caso completo →"
   },
   "contact": {
-    "section-label":  "// contact",
-    "heading":         "¿Construimos algo en producción?",
-    "subheading":      "en producción?",
-    "availability":    "Availability",
-    "email-label":     "Email Directo",
-    "email-btn":       "Email Directo",
-    "availability-b2b":"B2B & Teams",
-    "availability-fl": "Freelance Open"
+    "section-label":  "// Contacto",
+    "heading":         "¿Construimos algo?",
+    "subheading":      "Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.",
+    "availability":    "Disponibilidad",
+    "email-label":     "Email directo",
+    "email-btn":       "Email directo",
+    "availability-b2b":"Disponible para empresas",
+    "availability-fl": "Freelance: abierto",
+    "cv-download":     "Descargar CV (PDF)"
+  },
+  "cv": {
+    "label": "CV",
+    "aria":  "Descargar currículum en PDF (se abre en nueva pestaña)"
   },
   "footer": {
-    "tagline": "built with <determination /> by Azael Reyes © 2026"
+    "aria":    "Pie de página",
+    "built":   "Hecho con",
+    "by":      "por Azael Reyes",
+    "legal":   "Aviso legal",
+    "tagline": "¿Construimos algo?"
   }
 }

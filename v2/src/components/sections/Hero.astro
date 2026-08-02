@@ -1,8 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
-import yoFormal from "../../../public/img/YO-FORMAL.webp";
-import yoFormalClaro from "../../../public/img/YO-FORMAL-CLARO.webp";
+import HeroWaves from "../ui/HeroWaves.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -12,246 +10,156 @@ const t = useTranslations(lang);
 <section
   id="inicio"
   aria-label={t('hero.aria')}
-  class="hero-section relative overflow-x-clip px-6 pt-[8rem] pb-14 md:px-10 lg:px-14"
+  class="hero-section"
 >
-  <!-- Animated CSS grid background -->
-  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <!-- Ondas de fondo desde esquina superior izquierda -->
+  <HeroWaves />
 
-  <div
-    class="relative mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[1fr_380px] lg:items-start"
-  >
-    <div class="hero-left space-y-6">
-      <p class="font-mono text-sm text-muted">{t('hero.whoami')}</p>
-      <h1
-        id="scramble-name"
-        class="grad-text font-display text-[clamp(2.8rem,6vw,4.5rem)] leading-[0.95]"
-      >
-        {t('hero.name')}
-      </h1>
+  <!-- Contenido del hero — z-index 1 sobre las ondas -->
+  <div class="hero-content wrap">
 
-      <!-- Typewriter role line -->
-      <p
-        class="hero-role font-mono text-base text-sky md:text-lg"
-        aria-live="polite"
-        aria-label={t('hero.role.aria')}
-      >
-        &gt; <span id="hero-role-text"></span><span
-          class="animate-term-blink"
-          aria-hidden="true">|</span
-        >
-      </p>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-sky/30 bg-sky/10 px-3 py-1.5 font-mono text-xs text-sky"
-        >
-          <span
-            class="h-1.5 w-1.5 animate-dot-pulse rounded-full bg-sky shadow-[0_0_8px_var(--sky)]"
-          ></span>
-          {t('hero.badge.b2b')}
-        </span>
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-green/30 bg-green/10 px-3 py-1.5 font-mono text-xs text-green"
-        >
-          <span
-            class="hero-dot-delay h-1.5 w-1.5 animate-dot-pulse rounded-full bg-green shadow-[0_0_8px_var(--green)]"
-          ></span>
-          {t('hero.badge.open')}
-        </span>
-      </div>
-
-      <article
-        aria-label={t('hero.terminal.aria')}
-        class="terminal-shell relative overflow-hidden rounded-2xl border border-white/8 bg-card shadow-[0_0_0_1px_rgba(56,189,248,0.06),0_24px_60px_rgba(0,0,0,0.5)]"
-      >
-        <header
-          class="flex items-center justify-between border-b border-white/10 bg-[#0a1228] px-4 py-2.5"
-        >
-          <div class="flex items-center gap-2" aria-hidden="true">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
-          </div>
-          <p class="font-mono text-[0.68rem] text-muted">azael@canarias:~$</p>
-          <span class="w-[52px]" aria-hidden="true"></span>
-        </header>
-
-        <div
-          id="terminal-lines"
-          class="relative space-y-1.5 bg-[#050b1a] px-4 py-4 font-mono text-[0.73rem] leading-[1.9]"
-        >
-          <!-- Lines injected by terminal.ts -->
-        </div>
-      </article>
+    <!-- Kicker: disponibilidad dual -->
+    <div class="kicker fade-in-up">
+      <span class="dot dot-pulse" aria-hidden="true"></span>
+      {t('hero.kicker')}
     </div>
 
-    <aside
-      aria-label={t('hero.photo.aria')}
-      class="photo-wrapper relative mx-auto w-fit animate-float-y lg:self-center"
-    >
-      <div
-        class="photo-ring relative h-[300px] w-[300px] animate-morph-blob animate-glow-pulse bg-gradient-to-br from-sky via-violet to-violet p-[3px]"
-      >
-        <div
-          class="photo-img-container relative h-full w-full overflow-hidden"
-          style="border-radius: inherit"
-        >
-          <!-- Dark mode image (default visible) -->
-          <Image
-            src={yoFormal}
-            alt={t('hero.photo.alt.dark')}
-            widths={[150, 300]}
-            sizes="(max-width: 768px) 150px, 300px"
-            class="img-dark photo-img absolute inset-0 h-full w-full object-cover object-[center_top]"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <!-- Light mode image (hidden by default, shown via CSS) -->
-          <Image
-            src={yoFormalClaro}
-            alt={t('hero.photo.alt.light')}
-            widths={[150, 300]}
-            sizes="(max-width: 768px) 150px, 300px"
-            class="img-light photo-img absolute inset-0 h-full w-full object-cover object-[center_top]"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div
-            class="photo-fallback pointer-events-none absolute inset-0 hidden items-center justify-center bg-bg/80"
-            aria-hidden="true"
-          >
-            <span class="grad-text font-display text-6xl font-extrabold"
-              >AR</span
-            >
-          </div>
-        </div>
+    <!-- H1 editorial -->
+    <h1 class="fade-in-up" style="animation-delay: 0.1s">
+      {t('hero.h1-line1')}<br>
+      {lang === 'es' ? 'que ' : ''}<em>{t('hero.h1-em')}</em>{lang === 'es' ? '.' : '.'}
+    </h1>
+
+    <!-- Lede -->
+    <p class="lede fade-in-up" style="animation-delay: 0.2s">
+      {t('hero.lede')}
+    </p>
+
+    <!-- Meta row: datos contextuales en mono -->
+    <div class="hero-meta fade-in-up" style="animation-delay: 0.3s" role="list">
+      <div role="listitem">
+        <strong>{t('hero.meta-loc')}</strong>
       </div>
+      <div role="listitem">
+        {t('hero.meta-proj')}
+      </div>
+      <div role="listitem">
+        {t('hero.meta-tit')}
+      </div>
+      <div role="listitem">
+        {t('hero.meta-stack')}
+      </div>
+    </div>
 
-      <span
-        class="absolute -left-6 top-5 inline-flex items-center gap-2 rounded-full border border-green/35 bg-[rgba(8,15,36,0.9)] px-3 py-1.5 font-mono text-xs text-green backdrop-blur-md"
-      >
-        <span class="h-1.5 w-1.5 animate-dot-pulse rounded-full bg-green"
-        ></span>
-        {t('hero.badge.work')}
-      </span>
-
-      <span
-        class="absolute -bottom-2 -right-7 rounded-full border border-sky/35 bg-[rgba(8,15,36,0.9)] px-3 py-1.5 font-mono text-xs text-sky backdrop-blur-md"
-      >
-        {t('hero.badge.degree')}
-      </span>
-    </aside>
   </div>
 </section>
 
 <style>
-  /* ── Animated CSS grid background ── */
-  .hero-grid-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image:
-      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-    background-size: 52px 52px;
-    animation: gridDrift 18s linear infinite;
-    mask-image: radial-gradient(
-      ellipse 80% 70% at 50% 50%,
-      black 30%,
-      transparent 100%
-    );
-  }
-
-  @keyframes gridDrift {
-    0% {
-      background-position: 0 0;
-    }
-    100% {
-      background-position: 52px 52px;
-    }
-  }
-
-  /* Light mode: grid even subtler */
-  :global([data-theme="light"]) .hero-grid-bg {
-    background-image:
-      linear-gradient(rgba(14, 165, 233, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
-  }
-
-  /* NOTE: Removed .hero-section > * { position: relative }
-     It was un-layered CSS overriding Tailwind's @layer utilities .absolute
-     on #hero-glow-a (h-72=288px) and #hero-glow-b (h-80=320px),
-     pulling them into the document flow and creating ~300px phantom gap.
-     The content grid already has class="relative" explicitly. */
-
-  .hero-dot-delay {
-    animation-delay: 0.5s;
-  }
-
-  .terminal-shell::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 100%;
-    background: linear-gradient(
-      to bottom,
-      rgba(56, 189, 248, 0.16),
-      rgba(56, 189, 248, 0) 18px,
-      transparent 18px
-    );
-    animation: scanline 4s linear infinite;
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  .photo-ring {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
-
-  .photo-inner {
-    border-radius: inherit;
+  /* ── Hero section ── */
+  .hero-section {
     position: relative;
+    padding: 88px 0 72px;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    /* Las ondas son position:absolute, el hero necesita
+       overflow:hidden para que no se salgan del bounds */
   }
 
-  .photo-img {
-    border-radius: inherit;
-    filter: grayscale(75%) contrast(1.1);
-    transition: filter 0.6s ease;
+  /* ── Layout wrap centrado — mismo max-width que el resto del site ── */
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1; /* encima de las ondas */
   }
 
-  .photo-ring:hover .photo-img {
-    filter: grayscale(0%) contrast(1);
+  /* ── Kicker ── */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .photo-ring:hover {
-    box-shadow:
-      0 0 80px rgba(56, 189, 248, 0.5),
-      0 0 120px rgba(167, 139, 250, 0.3);
+  /* Dot terracota — pulso simple de opacidad (definido en global.css) */
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
   }
 
-  /* ── Light mode hero overrides ── */
-  :global([data-theme="light"]) .terminal-shell {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+  /* ── H1 editorial ── */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.02;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
 
-  :global([data-theme="light"]) .terminal-shell header {
-    background: #f0f2f8;
-    border-bottom-color: rgba(0, 0, 0, 0.08);
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
   }
 
-  :global([data-theme="light"]) #terminal-lines {
-    background: #f8f9fd;
+  /* ── Lede ── */
+  .lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0 0 32px;
+    line-height: 1.5;
   }
 
-  /* Light mode: role line uses deeper sky for contrast */
-  :global([data-theme="light"]) .hero-role {
-    color: var(--sky);
+  /* ── Meta row ── */
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+
+  .hero-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 640px) {
+    .hero-section {
+      padding: 72px 0 56px;
+    }
+
+    .wrap {
+      padding: 0 24px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 10vw, 54px);
+    }
+
+    .lede {
+      font-size: 17px;
+    }
+
+    .hero-meta {
+      gap: 16px;
+      font-size: 12px;
+    }
   }
 </style>

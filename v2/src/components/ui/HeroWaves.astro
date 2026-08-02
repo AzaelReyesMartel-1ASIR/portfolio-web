@@ -1,0 +1,93 @@
+---
+/**
+ * HeroWaves.astro
+ *
+ * Fondo animado del hero: 6 anillos concéntricos que nacen en la esquina
+ * superior izquierda y se expanden en diagonal hacia la esquina inferior
+ * derecha, disolviéndose antes de tapar el contenido.
+ *
+ * Implementación de referencia: mockup-hero-oleaje-esquina.html
+ * Solo usa transform y opacity — cero filtros, cero blur.
+ * aria-hidden: no aporta información, es puramente decorativo.
+ */
+---
+
+<div class="ripple-origin" aria-hidden="true">
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+  <div class="ripple"></div>
+</div>
+<div class="fade-mask" aria-hidden="true"></div>
+
+<style>
+  /* Punto de origen: esquina superior izquierda del hero */
+  .ripple-origin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Cada anillo parte de 60×60px centrado en el origen (translate -50%,-50%)
+     y se escala hasta 36× su tamaño inicial vía keyframes */
+  .ripple {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    animation: rippleOut 12s ease-out infinite;
+  }
+
+  /* Retardos escalonados de 2s — 6 anillos × 2s = 12s = 1 ciclo completo continuo */
+  .ripple:nth-child(1) { animation-delay: 0s;  }
+  .ripple:nth-child(2) { animation-delay: 2s;  }
+  .ripple:nth-child(3) { animation-delay: 4s;  }
+  .ripple:nth-child(4) { animation-delay: 6s;  }
+  .ripple:nth-child(5) { animation-delay: 8s;  }
+  .ripple:nth-child(6) { animation-delay: 10s; }
+
+  /* La animación rippleOut se define en global.css para evitar duplicados.
+     Si por algún motivo no estuviera disponible, se declara aquí como fallback: */
+  @keyframes rippleOut {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+    6% {
+      opacity: 0.14;
+    }
+    80% {
+      opacity: 0.05;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(36);
+      opacity: 0;
+    }
+  }
+
+  /* Máscara de desvanecido diagonal: las ondas se disuelven antes de llegar
+     a la esquina opuesta o de tapar el texto principal */
+  .fade-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      transparent 0%,
+      transparent 62%,
+      var(--bg) 99%
+    );
+  }
+</style>

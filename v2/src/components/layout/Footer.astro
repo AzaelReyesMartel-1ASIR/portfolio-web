@@ -1,5 +1,4 @@
 ---
-import Logo from "../ui/Logo.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -11,104 +10,224 @@ interface FooterLink {
 }
 
 const quickLinks: FooterLink[] = [
-  { href: `/${lang === 'es' ? '' : lang + '/'}#inicio`, label: t('nav.home') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#sobre-mi`, label: t('nav.about') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#skills`, label: t('nav.skills') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#proyectos`, label: t('nav.projects') },
+  { href: `/${lang === 'es' ? '' : lang + '/'}#inicio`,       label: t('nav.home') },
+  { href: `/${lang === 'es' ? '' : lang + '/'}#sobre-mi`,     label: t('nav.about') },
+  { href: `/${lang === 'es' ? '' : lang + '/'}#skills`,       label: t('nav.skills') },
+  { href: `/${lang === 'es' ? '' : lang + '/'}#proyectos`,    label: t('nav.projects') },
   { href: `/${lang === 'es' ? '' : lang + '/'}#certificates`, label: t('nav.certificates') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#contacto`, label: t('nav.contact') },
+  { href: `/${lang === 'es' ? '' : lang + '/'}#contacto`,     label: t('nav.contact') },
 ];
 ---
 
 <!-- [ASTRO: Footer.astro] -->
-<footer class="footer-root border-t" aria-label={t('footer.aria')}>
-  <div
-    class="mx-auto grid w-full max-w-6xl gap-6 px-5 py-8 md:px-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center"
-  >
-    <div class="flex flex-col gap-1.5 text-center lg:text-left">
-      <p class="footer-copy font-mono text-xs tracking-[0.04em]">
-        {t('footer.built')} <span class="grad-text font-bold">&lt;determination /&gt;</span> {t('footer.by')}
+<footer class="footer-root" aria-label={t('footer.aria')}>
+  <div class="footer-inner">
+
+    <!-- Col izquierda: CTA + descripción -->
+    <div class="footer-cta">
+      <p class="footer-heading">
+        {lang === 'es' ? '¿Construimos algo?' : "Let's build something."}
       </p>
-      <a 
-        href={`/${lang === 'es' ? '' : lang + '/'}legal`}
-        class="font-mono text-[10px] text-slate-400 dark:text-slate-300 hover:text-sky transition-all duration-200 tracking-wide border-b border-transparent hover:border-current pb-[1px] w-fit mx-auto lg:mx-0"
-      >
-        {t('footer.legal')}
-      </a>
+      <p class="footer-sub">
+        {lang === 'es'
+          ? 'Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.'
+          : 'Open to freelance projects, remote work, and technical collaboration.'}
+      </p>
     </div>
 
-    <a
-      href={`/${lang === 'es' ? '' : lang + '/'}#inicio`}
-      class="footer-logo-link mx-auto inline-flex items-center justify-center bg-transparent transition-transform duration-300 hover:scale-110"
-      aria-label={t('footer.back')}
-    >
-      <Logo className="scale-125" showDevLabel={false} />
-    </a>
+    <!-- Col derecha: links de contacto + nav rápida -->
+    <div class="footer-right">
+      <nav aria-label="Contacto rápido" class="footer-contact-links">
+        <a
+          href="mailto:azadaw2004@gmail.com"
+          class="footer-link"
+        >
+          {lang === 'es' ? 'Email directo' : 'Email'}
+        </a>
+        <a
+          href="https://github.com/AzaelReyesMartel-1ASIR"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/in/azaelreyesmartel"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          LinkedIn
+        </a>
+      </nav>
 
-    <nav
-      aria-label="Navegación rápida del pie"
-      class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:justify-end"
+      <nav aria-label="Navegación rápida del pie" class="footer-quick-links">
+        {
+          quickLinks.map((item) => (
+            <a href={item.href} class="footer-quick-link">
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- Pie: copyright + legal -->
+  <div class="footer-bottom">
+    <span class="footer-copy">
+      © {new Date().getFullYear()} Azael Reyes Martel
+    </span>
+    <a
+      href={`/${lang === 'es' ? '' : lang + '/'}legal`}
+      class="footer-legal-link"
     >
-      {
-        quickLinks.map((item) => (
-          <a
-            href={item.href}
-            class="footer-nav-link font-body text-xs font-medium transition-colors duration-200 hover:text-sky"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+      {t('footer.legal')}
+    </a>
   </div>
 </footer>
 
 <style>
-  /* ── Dark mode (default) ── */
   .footer-root {
-    background: var(--surf);
-    border-top-color: var(--border);
+    border-top: 1px solid var(--line);
+    background: var(--bg-alt);
+  }
+
+  .footer-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  /* CTA izquierda */
+  .footer-cta {
+    max-width: 320px;
+  }
+
+  .footer-heading {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Col derecha */
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  /* Links de contacto */
+  .footer-contact-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .footer-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .footer-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Nav rápida */
+  .footer-quick-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .footer-quick-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-quick-link:hover {
+    color: var(--accent);
+  }
+
+  /* Bottom strip */
+  .footer-bottom {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--muted);
   }
 
-  .footer-logo-link {
-    /* no background, no border — logo floats transparently */
-  }
-
-  .footer-logo-link:hover {
-    opacity: 0.85;
-  }
-
-  .footer-nav-link {
+  .footer-legal-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  .footer-nav-link:hover {
-    color: var(--sky);
+  .footer-legal-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
-  /* ── Light mode ── */
-  :global([data-theme="light"]) .footer-root {
-    background: var(--surf);
-    border-top-color: var(--border);
-  }
+  /* Mobile */
+  @media (max-width: 640px) {
+    .footer-inner {
+      padding: 40px 24px 32px;
+    }
 
-  :global([data-theme="light"]) .footer-copy {
-    color: var(--muted);
-  }
+    .footer-right {
+      align-items: flex-start;
+    }
 
-  :global([data-theme="light"]) .footer-logo-link {
-    /* transparent — no background artifact */
-  }
+    .footer-contact-links,
+    .footer-quick-links {
+      justify-content: flex-start;
+    }
 
-  :global([data-theme="light"]) .footer-logo-link:hover {
-    opacity: 0.8;
-  }
-
-  :global([data-theme="light"]) .footer-nav-link {
-    color: var(--muted);
+    .footer-bottom {
+      padding: 14px 24px;
+    }
   }
 </style>

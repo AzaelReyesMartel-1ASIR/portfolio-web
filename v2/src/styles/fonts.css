@@ -1,81 +1,12 @@
-/* Self-hosted fonts for production stability */
-@font-face {
-  font-family: "Syne";
-  src:
-    url("/fonts/syne/syne-latin-700-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
+/*
+  fonts.css — Sistema tipográfico editorial
+  Display:  Fraunces (opsz variable, weight 400/500/600 + italic)
+  Body:     Space Grotesk (400/500)
+  Mono:     IBM Plex Mono (400/500)
 
-@font-face {
-  font-family: "Syne";
-  src:
-    url("/fonts/syne/syne-latin-800-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-}
+  Estrategia: Google Fonts via @import como puente hasta
+  disponer de archivos self-hosted. font-display: swap garantiza
+  que el texto sea visible inmediatamente con la fuente de sistema.
+*/
 
-@font-face {
-  font-family: "Manrope";
-  src:
-    url("/fonts/manrope/manrope-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src:
-    url("/fonts/manrope/manrope-latin-500-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src:
-    url("/fonts/manrope/manrope-latin-600-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src:
-    url("/fonts/manrope/manrope-latin-700-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src:
-    url("/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src:
-    url("/fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src:
-    url("/fonts/jetbrains-mono/jetbrains-mono-latin-600-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap");

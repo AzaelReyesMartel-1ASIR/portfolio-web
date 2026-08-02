@@ -1,42 +1,66 @@
 {
   "nav": {
-    "inicio":    "Home",
-    "sobre-mi":  "About",
-    "skills":    "Skills",
-    "proyectos": "Projects",
-    "contacto":  "Contact"
+    "home":         "Home",
+    "sobre-mi":     "About",
+    "skills":       "Stack",
+    "certificates": "Certifications",
+    "projects":     "Projects",
+    "proyectos":    "Projects",
+    "contacto":     "Contact",
+    "contact":      "Contact"
   },
   "hero": {
-    "whoami":    "$ whoami",
-    "available": "Open to work",
-    "tagline":   "B2B & Teams",
-    "freelance": "Freelance Open"
+    "aria":        "Main section",
+    "kicker":      "Open to freelance collaborations and full-time opportunities",
+    "h1-line1":    "I build infrastructure",
+    "h1-em":       "that doesn't break",
+    "lede":        "Higher Technician in Web Application Development and Network Systems Administration. Backend with Laravel, containerization with Docker and N-Tier architectures built for production, not for demo.",
+    "meta-loc":    "Las Palmas de Gran Canaria",
+    "meta-proj":   "3+ real projects",
+    "meta-tit":    "2 technical degrees",
+    "meta-stack":  "Laravel · Docker · PostgreSQL",
+    "photo": {
+      "aria":      "Photo of Azael Reyes",
+      "alt-dark":  "Azael Reyes Martel — formal photo (dark mode)",
+      "alt-light": "Azael Reyes Martel — formal photo (light mode)"
+    }
   },
   "about": {
-    "section-label": "// about.ts",
-    "heading":        "Where infrastructure meets code",
+    "section-label": "// About",
+    "heading":        "Infrastructure before interface",
     "profile-title":  "SysAdmin + Backend profile oriented to production"
   },
   "skills": {
-    "section-label": "// skills.ts",
-    "heading":        "Production-ready technical stack, built to scale"
+    "section-label": "// Technical stack",
+    "heading":        "Production-ready technical stack"
   },
   "projects": {
-    "section-label": "// projects.ts",
-    "heading":        "Projects focused on real architecture and execution",
-    "view-code":      "View code"
+    "section-label": "// Projects",
+    "heading":        "Work focused on real architecture",
+    "view-code":      "View code →",
+    "view-demo":      "View demo →",
+    "view-case":      "View full case →"
   },
   "contact": {
-    "section-label":  "// contact",
-    "heading":         "Shall we build something",
-    "subheading":      "in production?",
+    "section-label":  "// Contact",
+    "heading":         "Shall we build something?",
+    "subheading":      "Open to freelance projects, remote work and technical collaboration.",
     "availability":    "Availability",
     "email-label":     "Direct Email",
     "email-btn":       "Direct Email",
-    "availability-b2b":"B2B & Teams",
-    "availability-fl": "Freelance Open"
+    "availability-b2b":"Available for companies",
+    "availability-fl": "Freelance: open",
+    "cv-download":     "Download CV (PDF)"
+  },
+  "cv": {
+    "label": "CV",
+    "aria":  "Download CV as PDF (opens in new tab)"
   },
   "footer": {
-    "tagline": "built with <determination /> by Azael Reyes © 2026"
+    "aria":    "Page footer",
+    "built":   "Built with",
+    "by":      "by Azael Reyes",
+    "legal":   "Legal notice",
+    "tagline": "Shall we build something?"
   }
 }

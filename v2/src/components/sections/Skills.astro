@@ -1,128 +1,218 @@
 ---
-import BentoCard from "../ui/BentoCard.astro";
-import { SKILL_GROUPS, type SkillGroup } from "../../data/skills";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-interface Props {}
+// Stack en producción — verificable en entrevista
+const productionStack = [
+  { cat: lang === "es" ? "Backend" : "Backend",    items: "Laravel 11, PHP 8" },
+  { cat: "Base de datos",                           items: "PostgreSQL, MySQL" },
+  { cat: lang === "es" ? "Sistemas" : "Systems",   items: "Linux (Ubuntu/Debian), Docker, Nginx" },
+  { cat: lang === "es" ? "Cloud" : "Cloud",        items: "AWS EC2, Cloudflare Workers / D1" },
+  { cat: "Frontend",                                items: "Astro, React, Tailwind CSS" },
+  { cat: lang === "es" ? "Control" : "Version ctrl", items: "Git, GitHub, GitLab" },
+  { cat: lang === "es" ? "Testing" : "Testing",    items: "Selenium, Cypress, Postman" },
+  { cat: lang === "es" ? "Scripting" : "Scripting", items: "Bash, Python (básico)" },
+] as const;
 
-const {} = Astro.props as Props;
-
-const groupMap: Record<SkillGroup["id"], SkillGroup> = SKILL_GROUPS.reduce(
-  (accumulator, group) => {
-    accumulator[group.id] = group;
-    return accumulator;
-  },
-  {} as Record<SkillGroup["id"], SkillGroup>,
-);
-
-const systemsDevops: SkillGroup = groupMap["systems-devops"];
-const backendDb: SkillGroup = groupMap["backend-db"];
-const frontendUi: SkillGroup = groupMap["frontend-ui"];
-const networkSecurity: SkillGroup = groupMap["network-security"];
+// Aprendizaje activo — honesto, separado
+const learningStack = [
+  { item: "Java", note: lang === "es" ? "Fundamentos de POO — objetivo: Spring Boot" : "OOP fundamentals — target: Spring Boot" },
+] as const;
 ---
 
 <!-- [ASTRO: Skills.astro] -->
 <section
   id="skills"
-  aria-label={t('skills.aria')}
-  class="px-6 py-28 md:px-10 lg:px-14"
+  aria-label={lang === "es" ? "Stack técnico" : "Technical stack"}
+  class="skills-section cut-section"
 >
-  <div class="mx-auto w-full max-w-6xl">
-    <div class="mb-10 space-y-4">
-      <p
-        class="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-sky reveal"
-      >
-        {t('skills.label')}
-      </p>
-      <h2
-        class="max-w-4xl font-display text-[clamp(1.8rem,4vw,2.5rem)] leading-tight text-ink reveal rd1"
-      >
-        {t('skills.heading')}
-        <span class="grad-text">{t('skills.heading.em')}</span>
-      </h2>
+  <div class="wrap">
+
+    <div class="section-label">{t('skills.section-label')}</div>
+    <h2>{t('skills.heading')}</h2>
+
+    <!-- Bloque producción -->
+    <div class="stack-block">
+      <div class="stack-block-label" role="heading" aria-level={3}>
+        {lang === "es" ? "// Con experiencia práctica real" : "// With real hands-on experience"}
+      </div>
+      <div class="stack-list" role="list">
+        {productionStack.map(({ cat, items }) => (
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{cat}</span>
+            <span class="stack-items">{items}</span>
+          </div>
+        ))}
+      </div>
     </div>
 
-    <div class="skills-bento-grid">
-      <BentoCard
-        title={t('skills.title.systems')}
-        accent={systemsDevops.accent}
-        tags={systemsDevops.tags}
-        bars={systemsDevops.bars}
-        areaClass="skills-systems"
-        revealDelayClass="rd1"
-      />
-      <BentoCard
-        title={t('skills.title.backend')}
-        accent={backendDb.accent}
-        tags={backendDb.tags}
-        areaClass="skills-backend"
-        revealDelayClass="rd2"
-      />
-      <BentoCard
-        title={t('skills.title.frontend')}
-        accent={frontendUi.accent}
-        tags={frontendUi.tags}
-        areaClass="skills-frontend"
-        revealDelayClass="rd3"
-      />
-      <BentoCard
-        title={t('skills.title.network')}
-        accent={networkSecurity.accent}
-        tags={networkSecurity.tags}
-        areaClass="skills-network"
-        revealDelayClass="rd4"
-      />
+    <!-- Bloque aprendizaje activo — separado visualmente y en texto -->
+    <div class="stack-block learning-block">
+      <div class="stack-block-label learning-label" role="heading" aria-level={3}>
+        {lang === "es" ? "// Aprendizaje activo" : "// Active learning"}
+        <span class="learning-badge">
+          {lang === "es" ? "en progreso" : "in progress"}
+        </span>
+      </div>
+      <div class="stack-list" role="list">
+        {learningStack.map(({ item, note }) => (
+          <div class="stack-row" role="listitem">
+            <span class="stack-cat">{item}</span>
+            <span class="stack-note">{note}</span>
+          </div>
+        ))}
+      </div>
+      <p class="learning-disclaimer">
+        {lang === "es"
+          ? "Tecnologías listadas aquí no son equivalentes al stack de producción — están en refuerzo activo y no se presentan como experiencia consolidada."
+          : "Technologies listed here are not equivalent to the production stack — they are under active reinforcement and are not presented as consolidated experience."}
+      </p>
     </div>
+
   </div>
 </section>
 
 <style>
-  .skills-bento-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "systems backend frontend"
-      "systems network network";
+  .skills-section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .skills-systems {
-    grid-area: systems;
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
   }
 
-  .skills-backend {
-    grid-area: backend;
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
   }
 
-  .skills-frontend {
-    grid-area: frontend;
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    margin: 0 0 40px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
 
-  .skills-network {
-    grid-area: network;
+  /* ── Bloques de stack ── */
+  .stack-block {
+    margin-bottom: 48px;
   }
 
-  @media (max-width: 1080px) {
-    .skills-bento-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "systems systems"
-        "backend frontend"
-        "network network";
+  .stack-block-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── Tabla monoespaciada ── */
+  .stack-list {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .stack-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .stack-row:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .stack-cat {
+    color: var(--muted);
+    flex-shrink: 0;
+    min-width: 120px;
+  }
+
+  .stack-items {
+    text-align: right;
+    color: var(--ink);
+  }
+
+  /* ── Bloque aprendizaje activo ── */
+  .learning-block {
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    margin-bottom: 0;
+  }
+
+  .learning-label {
+    color: var(--muted);
+  }
+
+  .learning-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(201, 98, 47, 0.3);
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  :global([data-theme="light"]) .learning-badge {
+    border-color: rgba(181, 71, 27, 0.25);
+  }
+
+  .stack-note {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+    font-style: italic;
+  }
+
+  .learning-disclaimer {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin: 16px 0 0;
+    line-height: 1.6;
+    max-width: 64ch;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .wrap {
+      padding: 0 24px;
     }
-  }
 
-  @media (max-width: 768px) {
-    .skills-bento-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "systems"
-        "backend"
-        "frontend"
-        "network";
+    .stack-row {
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+    }
+
+    .stack-items,
+    .stack-note {
+      text-align: left;
+    }
+
+    .stack-cat {
+      min-width: unset;
     }
   }
 </style>
