@@ -1,66 +1,171 @@
 {
   "nav": {
-    "home":         "Inicio",
-    "sobre-mi":     "Sobre mí",
-    "skills":       "Stack",
+    "home": "Inicio",
+    "skills": "Stack",
     "certificates": "Certificaciones",
-    "projects":     "Proyectos",
-    "proyectos":    "Proyectos",
-    "contacto":     "Contacto",
-    "contact":      "Contacto"
+    "projects": "Proyectos",
+    "proyectos": "Proyectos",
+    "contacto": "Contacto",
+    "contact": "Contacto",
+    "about": "Sobre mí",
+    "skip": "Saltar al contenido principal"
   },
   "hero": {
-    "aria":        "Sección principal",
-    "kicker":      "Abierto a colaboraciones freelance y oportunidades full-time",
-    "h1-line1":    "Construyo infraestructura",
-    "h1-em":       "no se cae",
-    "lede":        "Técnico Superior en DAW y ASIR. Backend con Laravel, contenerización con Docker y arquitecturas N-Tier pensadas para producción, no para demo.",
-    "meta-loc":    "Las Palmas de Gran Canaria",
-    "meta-proj":   "3+ proyectos reales",
-    "meta-tit":    "2 titulaciones técnicas",
-    "meta-stack":  "Laravel · Docker · PostgreSQL",
+    "aria": "Sección principal",
+    "kicker": "Abierto a colaboraciones freelance y oportunidades full-time",
+    "h1-line1": "Construyo infraestructura",
+    "h1-em": "no se cae",
+    "lede": "Técnico Superior en DAW y ASIR. Backend con Laravel, contenerización con Docker y arquitecturas N-Tier pensadas para producción, no para demo.",
+    "meta-loc": "Las Palmas de Gran Canaria",
+    "meta-proj": "3+ proyectos reales",
+    "meta-tit": "2 titulaciones técnicas",
+    "meta-stack": "Laravel · Docker · PostgreSQL",
     "photo": {
-      "aria":      "Fotografía de Azael Reyes",
-      "alt-dark":  "Azael Reyes Martel — foto formal (modo oscuro)",
+      "aria": "Fotografía de Azael Reyes",
+      "alt-dark": "Azael Reyes Martel — foto formal (modo oscuro)",
       "alt-light": "Azael Reyes Martel — foto formal (modo claro)"
-    }
+    },
+    "whoami": "$ whoami"
   },
   "about": {
     "section-label": "// Sobre mí",
-    "heading":        "Infraestructura antes que interfaz",
-    "profile-title":  "Perfil SysAdmin + Backend orientado a producción"
+    "heading": "Infraestructura antes que interfaz",
+    "profile-title": "Perfil SysAdmin + Backend orientado a producción"
   },
   "skills": {
     "section-label": "// Stack técnico",
-    "heading":        "Stack técnico listo para producción"
+    "heading": "Herramientas y tecnologías"
   },
   "projects": {
     "section-label": "// Proyectos",
-    "heading":        "Trabajo centrado en arquitectura real",
-    "view-code":      "Ver código →",
-    "view-demo":      "Ver demo →",
-    "view-case":      "Ver caso completo →"
+    "heading": "Trabajo centrado en arquitectura real",
+    "view-code": "Ver código →",
+    "view-demo": "Ver demo →",
+    "view-case": "Ver caso completo →",
+    "aria": {
+      "project": "Proyecto",
+      "dark": "(modo oscuro)",
+      "light": "(modo claro)",
+      "stack": "Stack de ",
+      "github": "Repositorio de ",
+      "github.suffix": " en GitHub"
+    },
+    "tag": {
+      "project": "proyecto"
+    },
+    "badge": {
+      "featured": "DESTACADO",
+      "new": "NUEVO"
+    },
+    "link": {
+      "viewcode": "Ver código",
+      "private": "Repositorio privado",
+      "viewdemo": "Ver demo",
+      "viewdemo.aria": "Ver demo de "
+    },
+    "item": {
+      "zero-trust-edge": {
+        "btn": {
+          "aria": "Ver API",
+          "text": "Ver API"
+        }
+      }
+    }
   },
   "contact": {
-    "section-label":  "// Contacto",
-    "heading":         "¿Construimos algo?",
-    "subheading":      "Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.",
-    "availability":    "Disponibilidad",
-    "email-label":     "Email directo",
-    "email-btn":       "Email directo",
-    "availability-b2b":"Disponible para empresas",
+    "section-label": "// Contacto",
+    "heading": "¿Construimos algo?",
+    "subheading": "Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.",
+    "availability": "Disponibilidad",
+    "email-label": "Email directo",
+    "email-btn": "Email directo",
+    "availability-b2b": "Disponible para empresas",
     "availability-fl": "Freelance: abierto",
-    "cv-download":     "Descargar CV (PDF)"
+    "cv-download": "Descargar CV (PDF)",
+    "aria": "Sección de contacto",
+    "label": "// Contacto",
+    "heading.em": "juntos.",
+    "body": "Déjame un mensaje para hablar de proyectos o consultar disponibilidad.",
+    "form.name": "Nombre",
+    "form.email": "Email",
+    "form.subject": "Asunto",
+    "form.message": "Mensaje",
+    "form.submit": "Enviar mensaje",
+    "availability.body": "Actualmente resido en Las Palmas de Gran Canaria. Abierto a trabajo remoto.",
+    "availability.b2b": "Disponible para contratos B2B",
+    "availability.freelance": "Abierto a proyectos freelance"
   },
   "cv": {
     "label": "CV",
-    "aria":  "Descargar currículum en PDF (se abre en nueva pestaña)"
+    "aria": "Descargar currículum en PDF (se abre en nueva pestaña)"
   },
   "footer": {
-    "aria":    "Pie de página",
-    "built":   "Hecho con",
-    "by":      "por Azael Reyes",
-    "legal":   "Aviso legal",
+    "aria": "Pie de página",
+    "built": "Hecho con",
+    "by": "por Azael Reyes",
+    "legal": "Aviso legal",
     "tagline": "¿Construimos algo?"
-  }
+  },
+  "certificates": {
+    "aria": "Certificaciones",
+    "label": "// Certificaciones",
+    "title": "Certificaciones y diplomas",
+    "datacamp.python": "Python Data Science",
+    "datacamp.openai": "OpenAI API Foundations",
+    "ow.bash-proc": "Bash Processing",
+    "ow.powershell": "PowerShell Scripting"
+  },
+  "timeline": {
+    "bitbox-fullstack-qa-2026": {
+      "role": "Full Stack Developer & QA",
+      "period": "Ene–Abr",
+      "organization": "Bitbox SL",
+      "detail": {
+        "0": "Desarrollo y depuración en stack híbrido PHP/Laravel + Vue.js.",
+        "1": "Arquitectura N-Tier y despliegues en AWS con Docker.",
+        "2": "Resolución de incidencias en producción y QA.",
+        "3": "Trabajo en ciclos ágiles usando GitLab y Jira.",
+        "4": "Gestión y configuración de infraestructura en AWS."
+      }
+    },
+    "daw-2024-2026": {
+      "role": "Desarrollo de Aplicaciones Web (DAW)",
+      "period": "Técnico Superior",
+      "organization": "CIFP Villa de Agüimes"
+    },
+    "empire-webdev-2025": {
+      "role": "Desarrollador Web",
+      "period": "May–Jun",
+      "organization": "Empire Systems",
+      "detail": {
+        "0": "Optimización SEO On-Page técnica.",
+        "1": "Auditorías y mejora de Accesibilidad y UX.",
+        "2": "Refactorización de legacy code."
+      }
+    },
+    "cloud-canary-sysadmin-2024": {
+      "role": "SysAdmin & Soporte IT",
+      "period": "Mar–May",
+      "organization": "Cloud Canary Services",
+      "detail": {
+        "0": "Auditorías preventivas de Hardware.",
+        "1": "Troubleshooting de sistemas y redes.",
+        "2": "Configuración BIOS/UEFI y mantenimiento."
+      }
+    },
+    "asir-2022-2024": {
+      "role": "Administración de Sistemas Informáticos en Red (ASIR)",
+      "period": "Técnico Superior",
+      "organization": "CIFP Villa de Agüimes"
+    },
+    "certifications-active": {
+      "role": "Certificaciones y Formación Continua",
+      "period": "En curso",
+      "organization": "Actualización profesional permanente",
+      "detail": {
+        "0": "Ampliando conocimientos técnicos mediante certificaciones."
+      }
+    }
+  },
+  "lang:change": "Cambiar idioma"
 }

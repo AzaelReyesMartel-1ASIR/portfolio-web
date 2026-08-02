@@ -1,66 +1,171 @@
 {
   "nav": {
-    "home":         "Home",
-    "sobre-mi":     "About",
-    "skills":       "Stack",
+    "home": "Home",
+    "skills": "Stack",
     "certificates": "Certifications",
-    "projects":     "Projects",
-    "proyectos":    "Projects",
-    "contacto":     "Contact",
-    "contact":      "Contact"
+    "projects": "Projects",
+    "proyectos": "Projects",
+    "contacto": "Contact",
+    "contact": "Contact",
+    "about": "About",
+    "skip": "Skip to main content"
   },
   "hero": {
-    "aria":        "Main section",
-    "kicker":      "Open to freelance collaborations and full-time opportunities",
-    "h1-line1":    "I build infrastructure",
-    "h1-em":       "that doesn't break",
-    "lede":        "Higher Technician in Web Application Development and Network Systems Administration. Backend with Laravel, containerization with Docker and N-Tier architectures built for production, not for demo.",
-    "meta-loc":    "Las Palmas de Gran Canaria",
-    "meta-proj":   "3+ real projects",
-    "meta-tit":    "2 technical degrees",
-    "meta-stack":  "Laravel · Docker · PostgreSQL",
+    "aria": "Main section",
+    "kicker": "Open to freelance collaborations and full-time opportunities",
+    "h1-line1": "I build infrastructure",
+    "h1-em": "that doesn't break",
+    "lede": "Higher Technician in Web Application Development and Network Systems Administration. Backend with Laravel, containerization with Docker and N-Tier architectures built for production, not for demo.",
+    "meta-loc": "Las Palmas de Gran Canaria",
+    "meta-proj": "3+ real projects",
+    "meta-tit": "2 technical degrees",
+    "meta-stack": "Laravel · Docker · PostgreSQL",
     "photo": {
-      "aria":      "Photo of Azael Reyes",
-      "alt-dark":  "Azael Reyes Martel — formal photo (dark mode)",
+      "aria": "Photo of Azael Reyes",
+      "alt-dark": "Azael Reyes Martel — formal photo (dark mode)",
       "alt-light": "Azael Reyes Martel — formal photo (light mode)"
-    }
+    },
+    "whoami": "$ whoami"
   },
   "about": {
     "section-label": "// About",
-    "heading":        "Infrastructure before interface",
-    "profile-title":  "SysAdmin + Backend profile oriented to production"
+    "heading": "Infrastructure before interface",
+    "profile-title": "SysAdmin + Backend profile oriented to production"
   },
   "skills": {
     "section-label": "// Technical stack",
-    "heading":        "Production-ready technical stack"
+    "heading": "Tools & Technologies"
   },
   "projects": {
     "section-label": "// Projects",
-    "heading":        "Work focused on real architecture",
-    "view-code":      "View code →",
-    "view-demo":      "View demo →",
-    "view-case":      "View full case →"
+    "heading": "Work focused on real architecture",
+    "view-code": "View code →",
+    "view-demo": "View demo →",
+    "view-case": "View full case →",
+    "aria": {
+      "project": "Project",
+      "dark": "(dark mode)",
+      "light": "(light mode)",
+      "stack": "Stack of ",
+      "github": "Repository of ",
+      "github.suffix": " on GitHub"
+    },
+    "tag": {
+      "project": "project"
+    },
+    "badge": {
+      "featured": "FEATURED",
+      "new": "NEW"
+    },
+    "link": {
+      "viewcode": "View code",
+      "private": "Private repository",
+      "viewdemo": "View demo",
+      "viewdemo.aria": "View demo of "
+    },
+    "item": {
+      "zero-trust-edge": {
+        "btn": {
+          "aria": "View API",
+          "text": "View API"
+        }
+      }
+    }
   },
   "contact": {
-    "section-label":  "// Contact",
-    "heading":         "Shall we build something?",
-    "subheading":      "Open to freelance projects, remote work and technical collaboration.",
-    "availability":    "Availability",
-    "email-label":     "Direct Email",
-    "email-btn":       "Direct Email",
-    "availability-b2b":"Available for companies",
+    "section-label": "// Contact",
+    "heading": "Shall we build something?",
+    "subheading": "Open to freelance projects, remote work and technical collaboration.",
+    "availability": "Availability",
+    "email-label": "Direct Email",
+    "email-btn": "Direct Email",
+    "availability-b2b": "Available for companies",
     "availability-fl": "Freelance: open",
-    "cv-download":     "Download CV (PDF)"
+    "cv-download": "Download CV (PDF)",
+    "aria": "Contact section",
+    "label": "// Contact",
+    "heading.em": "together.",
+    "body": "Drop me a message to discuss projects or check availability.",
+    "form.name": "Name",
+    "form.email": "Email",
+    "form.subject": "Subject",
+    "form.message": "Message",
+    "form.submit": "Send message",
+    "availability.body": "Currently based in Las Palmas de Gran Canaria. Open to remote work.",
+    "availability.b2b": "Available for B2B contracts",
+    "availability.freelance": "Open to freelance projects"
   },
   "cv": {
     "label": "CV",
-    "aria":  "Download CV as PDF (opens in new tab)"
+    "aria": "Download CV as PDF (opens in new tab)"
   },
   "footer": {
-    "aria":    "Page footer",
-    "built":   "Built with",
-    "by":      "by Azael Reyes",
-    "legal":   "Legal notice",
+    "aria": "Page footer",
+    "built": "Built with",
+    "by": "by Azael Reyes",
+    "legal": "Legal notice",
     "tagline": "Shall we build something?"
-  }
+  },
+  "certificates": {
+    "aria": "Certifications",
+    "label": "// Certifications",
+    "title": "Certifications & Diplomas",
+    "datacamp.python": "Python Data Science",
+    "datacamp.openai": "OpenAI API Foundations",
+    "ow.bash-proc": "Bash Processing",
+    "ow.powershell": "PowerShell Scripting"
+  },
+  "timeline": {
+    "bitbox-fullstack-qa-2026": {
+      "role": "Full Stack Developer & QA",
+      "period": "Jan–Apr",
+      "organization": "Bitbox SL",
+      "detail": {
+        "0": "Development and debugging in hybrid PHP/Laravel + Vue.js stack.",
+        "1": "N-Tier Architecture and AWS deployments with Docker.",
+        "2": "Production bug fixing and QA.",
+        "3": "Agile workflow using GitLab and Jira.",
+        "4": "Cloud infrastructure management and configuration on AWS."
+      }
+    },
+    "daw-2024-2026": {
+      "role": "Web Application Development (DAW)",
+      "period": "Higher Technician",
+      "organization": "CIFP Villa de Agüimes"
+    },
+    "empire-webdev-2025": {
+      "role": "Web Developer",
+      "period": "May–Jun",
+      "organization": "Empire Systems",
+      "detail": {
+        "0": "Technical On-Page SEO optimization.",
+        "1": "Accessibility and UX improvements.",
+        "2": "Legacy code refactoring."
+      }
+    },
+    "cloud-canary-sysadmin-2024": {
+      "role": "SysAdmin & IT Support",
+      "period": "Mar–May",
+      "organization": "Cloud Canary Services",
+      "detail": {
+        "0": "Preventive Hardware Audits.",
+        "1": "Systems and networks troubleshooting.",
+        "2": "BIOS/UEFI configuration and maintenance."
+      }
+    },
+    "asir-2022-2024": {
+      "role": "Networked Computer Systems Administration (ASIR)",
+      "period": "Higher Technician",
+      "organization": "CIFP Villa de Agüimes"
+    },
+    "certifications-active": {
+      "role": "Certifications & Continuous Learning",
+      "period": "Ongoing",
+      "organization": "Permanent professional update",
+      "detail": {
+        "0": "Expanding technical knowledge through certifications."
+      }
+    }
+  },
+  "lang:change": "Change language"
 }
