@@ -51,6 +51,7 @@ import "../styles/global.css";
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
         <title>{title}</title>
+        <link rel="preload" href="/fonts/Fraunces-500.woff2" as="font" type="font/woff2" crossorigin />
         <ViewTransitions />
 
         <!-- Three.js + Vanta NET — Loaded dynamically on user interaction -->
@@ -142,34 +143,34 @@ import "../styles/global.css";
         <style>
             /* Dark mode (default) */
             .btt-btn {
-                background: rgba(12, 21, 48, 0.88);
-                border-color: rgba(255, 255, 255, 0.12);
-                color: #38bdf8;
+                background: var(--bg-alt);
+                border-color: var(--line);
+                color: var(--accent);
                 backdrop-filter: blur(8px);
             }
 
             .btt-btn:hover {
-                border-color: rgba(56, 189, 248, 0.45);
-                background: rgba(12, 21, 48, 0.98);
+                border-color: rgba(201, 98, 47, 0.45);
+                background: var(--bg);
                 box-shadow:
-                    0 0 18px rgba(56, 189, 248, 0.22),
+                    0 0 18px rgba(201, 98, 47, 0.15),
                     0 10px 28px rgba(0, 0, 0, 0.4);
             }
 
             /* Light mode */
             :global([data-theme="light"]) .btt-btn {
-                background: #ffffff;
-                border-color: rgba(0, 0, 0, 0.1);
-                color: #0ea5e9;
+                background: var(--bg);
+                border-color: var(--line);
+                color: var(--accent);
                 box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
                 backdrop-filter: none;
             }
 
             :global([data-theme="light"]) .btt-btn:hover {
-                border-color: rgba(14, 165, 233, 0.5);
-                background: #f0f9ff;
+                border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+                background: var(--bg-alt);
                 box-shadow:
-                    0 0 18px rgba(14, 165, 233, 0.2),
+                    0 0 18px color-mix(in srgb, var(--accent) 15%, transparent),
                     0 6px 20px rgba(0, 0, 0, 0.1);
             }
 
@@ -181,15 +182,15 @@ import "../styles/global.css";
                 transform: translate(-50%, -200%);
                 z-index: 10002;
                 padding: 0.75rem 1.5rem;
-                background: rgba(12, 21, 48, 0.92);
-                border: 1px solid rgba(56, 189, 248, 0.35);
-                color: #38bdf8;
+                background: var(--bg-alt);
+                border: 1px solid rgba(201, 98, 47, 0.35);
+                color: var(--accent);
                 border-radius: 9999px;
                 font-weight: 500;
                 font-size: 0.85rem;
                 text-decoration: none;
                 box-shadow: 
-                    0 0 20px rgba(56, 189, 248, 0.2),
+                    0 0 20px rgba(201, 98, 47, 0.15),
                     0 12px 32px rgba(0, 0, 0, 0.5);
                 backdrop-filter: blur(8px);
                 transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
@@ -197,23 +198,23 @@ import "../styles/global.css";
             .skip-link:focus, .skip-link:focus-visible {
                 transform: translate(-50%, 0);
                 outline: none;
-                border-color: #38bdf8;
+                border-color: var(--accent);
                 box-shadow: 
-                    0 0 30px rgba(56, 189, 248, 0.35),
+                    0 0 30px rgba(201, 98, 47, 0.35),
                     0 12px 32px rgba(0, 0, 0, 0.6);
             }
             :global([data-theme="light"]) .skip-link {
-                background: rgba(255, 255, 255, 0.95);
-                border-color: rgba(14, 165, 233, 0.25);
-                color: #0ea5e9;
+                background: var(--bg);
+                border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+                color: var(--accent);
                 box-shadow: 
-                    0 0 20px rgba(14, 165, 233, 0.1),
+                    0 0 20px color-mix(in srgb, var(--accent) 10%, transparent),
                     0 12px 32px rgba(0, 0, 0, 0.08);
             }
             :global([data-theme="light"]) .skip-link:focus, :global([data-theme="light"]) .skip-link:focus-visible {
-                border-color: #0ea5e9;
+                border-color: var(--accent);
                 box-shadow: 
-                    0 0 30px rgba(14, 165, 233, 0.2),
+                    0 0 30px color-mix(in srgb, var(--accent) 20%, transparent),
                     0 12px 32px rgba(0, 0, 0, 0.12);
             }
         </style>

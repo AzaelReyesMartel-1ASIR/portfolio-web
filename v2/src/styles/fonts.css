@@ -1,12 +1,46 @@
 /*
-  fonts.css — Sistema tipográfico editorial
-  Display:  Fraunces (opsz variable, weight 400/500/600 + italic)
-  Body:     Space Grotesk (400/500)
-  Mono:     IBM Plex Mono (400/500)
-
-  Estrategia: Google Fonts via @import como puente hasta
-  disponer de archivos self-hosted. font-display: swap garantiza
-  que el texto sea visible inmediatamente con la fuente de sistema.
+  fonts.css — Sistema tipográfico editorial (Local)
+  Display:  Fraunces (500)
+  Body:     Space Grotesk (400, 500)
+  Mono:     IBM Plex Mono (400, 500)
 */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Fraunces-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/SpaceGrotesk-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/SpaceGrotesk-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IBMPlexMono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/IBMPlexMono-500.woff2') format('woff2');
+}
