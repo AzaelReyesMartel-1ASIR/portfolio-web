@@ -12,26 +12,18 @@ interface Props {
 
 const {
   title,
-  accent,
   tags,
   bars = [],
   areaClass = "",
   revealDelayClass = "rd1",
 } = Astro.props as Props;
 
-const accentClassMap: Record<SkillAccent, string> = {
-  sky: "bento-accent-sky",
-  violet: "bento-accent-violet",
-  green: "bento-accent-green",
-  orange: "bento-accent-orange",
-};
-
 const hasBars: boolean = bars.length > 0;
 ---
 
 <!-- [ASTRO: BentoCard.astro] -->
 <article
-  class={`skills-bento-card card-hover spt reveal ${revealDelayClass} ${accentClassMap[accent]} ${areaClass}`}
+  class={`skills-bento-card card-hover spt reveal ${revealDelayClass} bento-accent ${areaClass}`}
   aria-label={`Tarjeta de habilidades ${title}`}
 >
   <div class="mb-4 flex items-center justify-between gap-3">
@@ -43,9 +35,9 @@ const hasBars: boolean = bars.length > 0;
     <ul class="skill-bars" aria-label={`Niveles de dominio para ${title}`}>
       {bars.map((bar, index) => (
         <li class="skill-bar-row" style={`--bar-value:${bar.value}%; --bar-order:${index};`}>
-          <div class="mb-2 flex items-center justify-between gap-3">
-            <span class="font-mono text-[0.72rem] uppercase tracking-[0.08em]" style="color: var(--ink)">{bar.label}</span>
-            <span class="font-mono text-[0.68rem]" style="color: var(--sky)">{bar.value}%</span>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-[15px] font-medium text-ink group-hover:text-accent transition-colors duration-200">{bar.label}</h4>
+            <span class="font-mono text-[0.68rem]" style="color: var(--accent)">{bar.value}%</span>
           </div>
           <div class="skill-progress-track" aria-hidden="true">
             <span class="skill-progress-fill" style="--target-width: var(--bar-value)"></span>
@@ -144,43 +136,27 @@ const hasBars: boolean = bars.length > 0;
     transform-origin: left;
     transform: scaleX(0);
     opacity: 0.95;
+    background: var(--accent);
+  }
+
+  .bento-accent {
+    border-color: rgba(201, 98, 47, 0.45);
+  }
+
+  .bento-accent .skill-progress-fill {
+    --target-width: 0%;
+    animation: fillProgress 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes fillProgress {
+    0%   { width: 0; background-color: var(--line); transform: scaleX(0); transform-origin: left; }
+    50%  { transform: scaleX(1); transform-origin: left; }
+    100% { width: var(--target-width);  background-color: var(--accent); transform: scaleX(1); }
   }
 
   .skills-bento-card.vis .skill-progress-fill {
     animation: skillBarGrow 0.8s ease forwards;
     animation-delay: calc(var(--bar-order) * 110ms);
-  }
-
-  .bento-accent-sky {
-    border-color: rgba(56, 189, 248, 0.22);
-  }
-
-  .bento-accent-sky .skill-progress-fill {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.78), rgba(56, 189, 248, 1));
-  }
-
-  .bento-accent-violet {
-    border-color: rgba(167, 139, 250, 0.24);
-  }
-
-  .bento-accent-violet .skill-progress-fill {
-    background: linear-gradient(90deg, rgba(167, 139, 250, 0.78), rgba(167, 139, 250, 1));
-  }
-
-  .bento-accent-green {
-    border-color: rgba(52, 211, 153, 0.24);
-  }
-
-  .bento-accent-green .skill-progress-fill {
-    background: linear-gradient(90deg, rgba(52, 211, 153, 0.78), rgba(52, 211, 153, 1));
-  }
-
-  .bento-accent-orange {
-    border-color: rgba(251, 146, 60, 0.24);
-  }
-
-  .bento-accent-orange .skill-progress-fill {
-    background: linear-gradient(90deg, rgba(251, 146, 60, 0.78), rgba(251, 146, 60, 1));
   }
 
   @keyframes skillBarGrow {
@@ -189,27 +165,18 @@ const hasBars: boolean = bars.length > 0;
     }
   }
 
-  /* SAO HP Drain animation on card hover */
   @keyframes hpDrain {
     0%   { width: 100%;                background-color: #f97316; transform: scaleX(1); }
     40%  { width: var(--target-width);  background-color: #f97316; transform: scaleX(1); }
-    100% { width: var(--target-width);  background-color: var(--sky); transform: scaleX(1); }
+    100% { width: var(--target-width);  background-color: var(--accent); transform: scaleX(1); }
   }
 
-  /* Reset to normal grow when card is NOT hovered */
-  .skills-bento-card.vis .skill-progress-fill {
-    animation: skillBarGrow 0.8s ease forwards;
-    animation-delay: calc(var(--bar-order) * 110ms);
-  }
-
-  /* HP drain override on card hover */
   .skills-bento-card:hover .skill-progress-fill {
-    transform: scaleX(1); /* cancel scaleX mid-animation */
+    transform: scaleX(1);
     animation: hpDrain 0.8s ease-out forwards;
     animation-delay: calc(var(--bar-order) * 80ms);
   }
 
-  /* ── Light mode ── */
   :global([data-theme="light"]) .skills-bento-card {
     background: #ffffff;
     border-color: rgba(0, 0, 0, 0.09);
@@ -239,8 +206,5 @@ const hasBars: boolean = bars.length > 0;
     background: rgba(0, 0, 0, 0.08);
   }
 
-  :global([data-theme="light"]) .bento-accent-sky    { border-color: rgba(14, 165, 233, 0.35); }
-  :global([data-theme="light"]) .bento-accent-violet { border-color: rgba(124, 58, 237, 0.3);  }
-  :global([data-theme="light"]) .bento-accent-green  { border-color: rgba(5, 150, 105, 0.3);   }
-  :global([data-theme="light"]) .bento-accent-orange { border-color: rgba(234, 88, 12, 0.3);   }
+  :global([data-theme="light"]) .bento-accent { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 </style>

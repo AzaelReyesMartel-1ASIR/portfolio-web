@@ -36,7 +36,7 @@ const learningStack = [
     <!-- Bloque producción -->
     <div class="stack-block">
       <div class="stack-block-label" role="heading" aria-level={3}>
-        {lang === "es" ? "// Con experiencia práctica real" : "// With real hands-on experience"}
+        {lang === "es" ? "// Stack en producción" : "// Production stack"}
       </div>
       <div class="stack-list" role="list">
         {productionStack.map(({ cat, items }) => (
@@ -58,8 +58,8 @@ const learningStack = [
       </div>
       <div class="stack-list" role="list">
         {learningStack.map(({ item, note }) => (
-          <div class="stack-row" role="listitem">
-            <span class="stack-cat">{item}</span>
+          <div class="stack-row learning-row" role="listitem">
+            <span class="stack-cat learning-cat">{item}</span>
             <span class="stack-note">{note}</span>
           </div>
         ))}
@@ -176,6 +176,14 @@ const learningStack = [
 
   :global([data-theme="light"]) .learning-badge {
     border-color: rgba(181, 71, 27, 0.25);
+  }
+
+  .learning-row {
+    color: var(--muted);
+  }
+  
+  .learning-cat {
+    color: var(--muted) !important;
   }
 
   .stack-note {

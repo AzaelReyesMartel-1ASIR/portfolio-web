@@ -5,22 +5,23 @@ export interface ProjectItem {
   isCaseStudy?: boolean;
   description: string;
   descriptionEn?: string;
+  details?: string;
   stack: readonly string[];
-  link: string;
+  link: string | null;
 }
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: "gabinete-bienestar",
+    id: "caso-estudio-00",
     number: "00",
-    title: "Gabinete de Bienestar Local",
+    title: "Caso de estudio: negocio local",
     isCaseStudy: true,
     description:
-      "Rediseño completo de web existente sin criterio técnico. HTML/CSS/JS puro para maximizar rendimiento en móvil. SEO técnico, Google Ads desde cero y tracking de conversiones (gtag + CSP fix).",
-    descriptionEn:
-      "Complete redesign of an existing website built without technical criteria. Pure HTML/CSS/JS to maximize mobile performance. Technical SEO, Google Ads from scratch and conversion tracking (gtag + CSP fix).",
-    stack: ["HTML", "CSS", "JS", "Google Ads", "gtag", "CSP"],
-    link: "/proyectos/gabinete-bienestar", 
+      "Primer cliente real (nombre reservado por privacidad): web desde cero para un negocio local, con SEO técnico, Google Ads y corrección de un bug de tracking que bloqueaba las conversiones.",
+    details:
+      "Desarrollo completo en HTML, CSS y JavaScript puros — sin frameworks. Optimización a Lighthouse 100/100/100/100, configuración de Google Ads (Smart Campaign) desde cero, y diagnóstico de un problema real de tracking (conflicto gtag + CSP) que bloqueaba las conversiones — corregido con antes/después verificable. Reclamación de directorios NAP en curso.",
+    stack: ["HTML", "CSS", "JavaScript", "SEO técnico", "Google Ads", "Lighthouse 100/100/100/100"],
+    link: null, 
   },
   {
     id: "lotusblack-ecommerce",
@@ -42,7 +43,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     descriptionEn:
       "Serverless API Gateway at the Edge. Protected by ephemeral JWTs, WAF policies, and SQLi mitigation by design.",
     stack: ["Cloudflare Workers", "Hono.js", "D1 SQLite"],
-    link: "https://github.com/AzaelReyesMartel-1ASIR", // placeholder
+    link: "https://github.com/AzaelReyesMartel-1ASIR", 
   },
   {
     id: "openbio-waas",

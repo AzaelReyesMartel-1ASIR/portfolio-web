@@ -37,21 +37,25 @@ const t = useTranslations(lang);
               {lang === "es" ? project.description : (project.descriptionEn || project.description)}
             </p>
             <div class="project-stack">
-              {lang === "es" ? "Tags: " : "Tags: "}{project.stack.join(" · ")}
+              {project.stack.map(tag => (
+                <span class="project-tag">{tag}</span>
+              ))}
             </div>
           </div>
 
           <!-- Botón CTA derecho -->
           <div class="project-action">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link"
-              aria-label={`${t('projects.view-code')} ${project.title}`}
-            >
-              {project.isCaseStudy ? t('projects.view-case') : t('projects.view-code')}
-            </a>
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label={`${t('projects.view-code')} ${project.title}`}
+              >
+                {project.isCaseStudy ? t('projects.view-case') : t('projects.view-code')}
+              </a>
+            )}
           </div>
         </article>
       ))}
@@ -111,7 +115,7 @@ const t = useTranslations(lang);
   .project-num {
     font-family: var(--font-mono);
     font-size: 24px;
-    color: var(--ink-soft);
+    color: var(--muted);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -141,7 +145,7 @@ const t = useTranslations(lang);
   }
 
   .project-desc {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--ink-soft);
     margin: 0;
@@ -149,10 +153,20 @@ const t = useTranslations(lang);
   }
 
   .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .project-tag {
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: transparent;
   }
 
   /* ── CTA link ── */
