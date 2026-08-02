@@ -27,8 +27,8 @@ const {
   >
     <defs>
       <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%"   stop-color="var(--sky)"    />
-        <stop offset="100%" stop-color="var(--violet)"  />
+        <stop offset="0%"   stop-color="var(--accent)"    />
+        <stop offset="100%" stop-color="var(--accent)"  />
       </linearGradient>
     </defs>
 
@@ -48,7 +48,7 @@ const {
       font-family="monospace"
       font-size="6.5"
       font-weight="bold"
-      fill="var(--sky)"
+      fill="var(--accent)"
       text-anchor="middle"
       class="prompt-text transition-colors duration-300"
     >&gt;_</text>
@@ -94,15 +94,15 @@ const {
 
   /* ── Prompt hover colour ── */
   .logo-root:hover .prompt-text {
-    fill: var(--violet);
+    fill: var(--accent);
   }
 
   /* ── Glitch chromatic aberration on hover (one-shot) ── */
   @keyframes glitch {
-    0%,100% { filter: drop-shadow(0 0 6px rgba(56,189,248,.55)); transform: translate(0,0); }
-    20%     { filter: drop-shadow(-2px 0 0 #f87171) drop-shadow(2px 0 0 #38bdf8); transform: translate(-1px,0); }
-    40%     { filter: drop-shadow(2px 0 0 #a78bfa) drop-shadow(-2px 0 0 #38bdf8); transform: translate(1px,-1px); }
-    60%     { filter: drop-shadow(0 0 8px rgba(167,139,250,.6)); transform: translate(0,0); }
+    0%,100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); transform: translate(0,0); }
+    20%     { filter: drop-shadow(-2px 0 0 #f87171) drop-shadow(2px 0 0 var(--accent)); transform: translate(-1px,0); }
+    40%     { filter: drop-shadow(2px 0 0 var(--accent)) drop-shadow(-2px 0 0 var(--accent)); transform: translate(1px,-1px); }
+    60%     { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent)); transform: translate(0,0); }
   }
 
   .logo-root:hover .glitch-svg {

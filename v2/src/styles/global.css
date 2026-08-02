@@ -25,7 +25,8 @@
   --ink-soft: #c9c3b8;
   --muted:    #8c8176;  /* ≈4.84:1 sobre #171310 — pasa AA */
   --line:     rgba(244, 239, 232, 0.12);
-  --accent:   #c9622f;
+  --accent: #3c8993; /* Petrol blue, adjusted for 4.5:1 contrast against #171310 */
+  --accent-glow: rgba(60, 137, 147, 0.15);
   --card:     #1e1a17;
 }
 
@@ -40,7 +41,8 @@
   --ink-soft: #4a4640;
   --muted:    #6b6459;  /* oscurecido de #837c6f — pasa AA 4.5:1 */
   --line:     rgba(23, 20, 15, 0.13);
-  --accent:   #b5471b;
+  --accent: #3b3f8f; /* Deep Indigo, 8.33:1 contrast against #f6f4ef */
+  --accent-glow: rgba(59, 63, 143, 0.15);
   --card:     #ffffff;
 }
 
@@ -134,7 +136,7 @@ select {
    centro hacia los lados al entrar en viewport.
    Activado por cut.ts vía IntersectionObserver.
    ────────────────────────────────────────────── */
-.cut-section {
+.cut-section .wrap {
   clip-path: inset(0 50% 0 50%);
   opacity: 0;
   transition:
@@ -142,7 +144,7 @@ select {
     opacity   0.5s ease;
 }
 
-.cut-section.cut-in {
+.cut-section.cut-in .wrap {
   clip-path: inset(0 0% 0 0%);
   opacity: 1;
 }
