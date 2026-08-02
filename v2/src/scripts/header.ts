@@ -113,13 +113,12 @@ let _scrollListener: (() => void) | null = null;
 
 export function initHeader(): void {
   const header       = document.getElementById("site-header");
-  const progressBar  = document.getElementById("scroll-bar");
   const menuToggle   = document.getElementById("menu-toggle");
   const mobileMenu   = document.getElementById("mobile-menu");
   const backToTop    = document.getElementById("back-to-top");
   const themeToggle  = document.getElementById("theme-toggle");
 
-  if (!(header instanceof HTMLElement) || !(progressBar instanceof HTMLElement)) {
+  if (!(header instanceof HTMLElement)) {
     return;
   }
 
@@ -130,7 +129,6 @@ export function initHeader(): void {
 
   // Initial state
   updateHeaderState(header);
-  updateScrollBar(progressBar);
   if (backToTop instanceof HTMLButtonElement) {
     updateBackToTop(backToTop);
   }
@@ -138,7 +136,6 @@ export function initHeader(): void {
   // Scroll listener (passive for performance)
   _scrollListener = () => {
     updateHeaderState(header);
-    updateScrollBar(progressBar);
     if (backToTop instanceof HTMLButtonElement) {
       updateBackToTop(backToTop);
     }

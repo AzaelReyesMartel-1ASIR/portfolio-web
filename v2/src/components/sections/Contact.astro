@@ -3,321 +3,83 @@ import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-interface Props {}
-
-const {} = Astro.props as Props;
 ---
 
 <!-- [ASTRO: Contact.astro] -->
 <section
   id="contacto"
   aria-label={t("contact.aria")}
-  class="px-6 py-28 md:px-10 lg:px-14"
+  class="contact-section cut-section"
 >
-  <div class="mx-auto grid w-full max-w-6xl gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-    <article
-      class="reveal rounded-2xl border border-white/10 bg-linear-to-br from-card to-surf p-6 shadow-[0_18px_45px_rgba(0,0,0,0.35)] contact-card"
-    >
-      <p
-        class="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-sky"
-      >
-        {t("contact.label")}
-      </p>
-      <h2
-        class="font-display text-[clamp(1.8rem,4vw,2.45rem)] leading-tight text-ink"
-      >
-        {t("contact.heading")}
-        <span class="grad-text">{t("contact.heading.em")}</span>
-      </h2>
-      <p class="mt-4 max-w-xl text-sm leading-7 text-muted">
-        {t("contact.body")}
-      </p>
+  <div class="wrap">
+    
+    <div class="section-label">{t("contact.label")}</div>
+    
+    <div class="contact-grid">
+      
+      <!-- Izquierda: Formulario -->
+      <div class="contact-form-col">
+        <h2>{t("contact.heading")} {t("contact.heading.em")}</h2>
+        <p class="contact-lede">
+          {t("contact.body")}
+        </p>
 
-      <noscript>
-        <div
-          class="rounded-2xl border border-orange/25 bg-orange/10 p-5 mt-7 mb-2 text-sm font-mono text-ink/90 shadow-md"
-        >
-          <p
-            class="font-bold flex items-center gap-2 text-[0.8rem] uppercase tracking-wide text-orange"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="shrink-0"
-              ><path
-                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
-              ></path><line x1="12" y1="9" x2="12" y2="13"></line><line
-                x1="12"
-                y1="17"
-                x2="12.01"
-                y2="17"></line></svg
-            >
-            {t("contact.noscript.title")}
-          </p>
-          <p class="mt-2.5 text-xs text-muted leading-relaxed">
-            {t("contact.noscript.body")}
-          </p>
-        </div>
-      </noscript>
+        <form id="contact-form" class="form-wrapper">
+          <input type="text" name="honeypot" style="display: none" tabindex="-1" autocomplete="off" />
 
-      <form id="contact-form" class="mt-7 flex flex-col gap-4">
-        <!-- Honeypot field para prevenir SPAM -->
-        <input
-          type="text"
-          name="honeypot"
-          style="display: none"
-          tabindex="-1"
-          autocomplete="off"
-        />
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <input
-            type="text"
-            name="name"
-            placeholder={t("contact.form.name") || "Name"}
-            required
-            class="w-full rounded-xl border border-white/10 bg-surf/30 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-sky/50 focus:bg-surf"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder={t("contact.form.email") || "Email"}
-            required
-            class="w-full rounded-xl border border-white/10 bg-surf/30 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-violet/50 focus:bg-surf"
-          />
-        </div>
-
-        <input
-          type="text"
-          name="subject"
-          placeholder={t("contact.form.subject") || "Subject"}
-          required
-          class="w-full rounded-xl border border-white/10 bg-surf/30 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-green/50 focus:bg-surf"
-        />
-
-        <textarea
-          name="message"
-          rows="4"
-          placeholder={t("contact.form.message") || "Message"}
-          required
-          class="w-full resize-none rounded-xl border border-white/10 bg-surf/30 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-sky/50 focus:bg-surf"
-        ></textarea>
-
-        <div class="mt-3 flex flex-col gap-3">
-          <button
-            type="submit"
-            id="submit-btn"
-            class="contact-btn magnetic group flex w-fit items-center gap-2 rounded-xl border border-sky/35 bg-sky/10 px-6 py-2.5 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-sky transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky/20 hover:shadow-[0_0_18px_rgba(56,189,248,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              ><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"
-              ></path></svg
-            >
-            <span id="btn-text"
-              >{t("contact.form.submit") || "Send Message"}</span
-            >
-          </button>
-        </div>
-      </form>
-      <p id="form-feedback" class="hidden text-sm mt-3"></p>
-
-      <div class="mt-7 flex flex-wrap gap-3 pt-6 border-t border-white/5">
-        <div class="relative inline-block">
-          <a
-            id="email-btn"
-            class="contact-btn magnetic group flex items-center gap-2 rounded-xl border border-sky/35 bg-sky/10 px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-sky transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky/20 hover:shadow-[0_0_18px_rgba(56,189,248,0.25)]"
-            href="mailto:azadaw2004@gmail.com"
-            data-copied-text={t("contact.cta.email.copied") || "¡Copiado!"}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              ><rect width="20" height="16" x="2" y="4" rx="2"></rect><path
-                d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg
-            >
-            <span id="email-btn-text">{t("contact.cta.email")}</span>
-          </a>
-
-          <!-- Popover desplegable premium -->
-          <div
-            id="email-dropdown"
-            class="absolute bottom-full left-0 z-50 mb-3 hidden w-56 origin-bottom-left rounded-2xl border border-white/10 bg-card/95 p-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-200 scale-95 opacity-0 animate-fade-in-up"
-          >
-            <button
-              type="button"
-              id="opt-copy"
-              class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left font-mono text-[0.68rem] text-muted hover:bg-white/5 hover:text-sky transition-colors duration-150 cursor-pointer"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="shrink-0"
-                ><rect width="14" height="14" x="8" y="8" rx="2" ry="2"
-                ></rect><path
-                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-                ></path></svg
-              >
-              <span id="opt-copy-text">{t("contact.dropdown.copy")}</span>
-            </button>
-
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=azadaw2004@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left font-mono text-[0.68rem] text-muted hover:bg-white/5 hover:text-sky transition-colors duration-150 cursor-pointer"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="shrink-0"
-                ><path
-                  d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"
-                ></path><path d="m22 9-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 9"
-                ></path></svg
-              >
-              {t("contact.dropdown.gmail")}
-            </a>
+          <div class="form-row-2">
+            <input type="text" name="name" placeholder={t("contact.form.name") || "Nombre"} required class="form-input" />
+            <input type="email" name="email" placeholder={t("contact.form.email") || "Email"} required class="form-input" />
           </div>
-        </div>
-        <a
-          class="contact-btn magnetic group flex items-center gap-2 rounded-xl border border-violet/35 bg-violet/10 px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-violet transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet/20 hover:shadow-[0_0_18px_rgba(167,139,250,0.25)]"
-          href="https://github.com/AzaelReyesMartel-1ASIR"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            ><path
-              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-            ></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg
-          >
-          {t("contact.cta.github")}
-        </a>
-        <a
-          class="contact-btn magnetic group flex items-center gap-2 rounded-xl border border-green/35 bg-green/10 px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.13em] text-green transition-all duration-200 hover:-translate-y-0.5 hover:bg-green/20 hover:shadow-[0_0_18px_rgba(52,211,153,0.25)]"
-          href="https://www.linkedin.com/in/azael-reyes-a18996329/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            ><path
-              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-            ></path><rect width="4" height="12" x="2" y="9"></rect><circle
-              cx="4"
-              cy="4"
-              r="2"></circle></svg
-          >
-          {t("contact.cta.linkedin")}
-        </a>
-      </div>
-    </article>
 
-    <aside
-      class="reveal rd1 rounded-2xl border border-white/10 bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-6 contact-aside flex flex-col gap-5"
-    >
-      <!-- Orla de 2º DAW -->
-      <div class="flex flex-col sm:flex-row sm:items-start gap-5">
-        <!-- TAREA 1: contenedor con aspecto retrato controlado -->
-        <div
-          class="sm:w-[44%] shrink-0 aspect-[3/4] rounded-xl overflow-hidden"
-        >
+          <input type="text" name="subject" placeholder={t("contact.form.subject") || "Asunto"} required class="form-input" />
+
+          <textarea name="message" rows="4" placeholder={t("contact.form.message") || "Mensaje"} required class="form-textarea"></textarea>
+
+          <button type="submit" id="submit-btn" class="form-submit">
+            <span id="btn-text">{t("contact.form.submit") || "Enviar mensaje"}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </form>
+        <p id="form-feedback" class="form-feedback hidden"></p>
+
+        <div class="social-links">
+          <a href="mailto:azadaw2004@gmail.com" class="social-link">Email</a>
+          <a href="https://github.com/AzaelReyesMartel-1ASIR" target="_blank" rel="noreferrer" class="social-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/azael-reyes-a18996329/" target="_blank" rel="noreferrer" class="social-link">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Derecha: Disponibilidad y foto -->
+      <aside class="contact-aside">
+        <div class="photo-container">
           <img
             src="/img/miFoto_ORLAv2.webp"
             alt="Orla de 2º DAW – Azael Reyes Martel"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-contain"
+            class="profile-photo"
           />
         </div>
-        <div class="flex flex-col gap-4 flex-1">
-          <h3 class="font-display text-xl text-ink">
-            {t("contact.availability")}
-          </h3>
-          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">
-            {t("contact.availability.body")}
-          </p>
-
-          <!-- TAREA 3: badges con dot de estado -->
-          <div class="flex flex-wrap gap-3">
-            <span
-              class="flex items-center gap-2 rounded-full border border-sky/35 bg-sky/10 px-4 py-1.5 font-mono text-[0.67rem] uppercase tracking-[0.13em] text-slate-600 dark:text-slate-300"
-            >
-              <span class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
+        
+        <div class="availability-info">
+          <h3>{t("contact.availability")}</h3>
+          <p>{t("contact.availability.body")}</p>
+          
+          <div class="badges">
+            <span class="badge">
+              <span class="dot active"></span>
               {t("contact.availability.b2b")}
             </span>
-            <span
-              class="flex items-center gap-2 rounded-full border border-green/35 bg-green/10 px-4 py-1.5 font-mono text-[0.67rem] uppercase tracking-[0.13em] text-slate-600 dark:text-slate-300"
-            >
-              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="badge">
+              <span class="dot active"></span>
               {t("contact.availability.freelance")}
             </span>
           </div>
         </div>
-      </div>
-
-      <div
-        id="status-badge"
-        class="empty:hidden"
-        aria-live="polite"
-        aria-label={t("contact.status.aria")}
-      >
-      </div>
-    </aside>
+      </aside>
+      
+    </div>
   </div>
 </section>
 
@@ -325,33 +87,247 @@ const {} = Astro.props as Props;
   import { initContactForm } from "../../scripts/contact-form";
 
   initContactForm();
-
   document.addEventListener("astro:page-load", initContactForm);
 </script>
 
 <style>
-  /* ── Explicit glow transitions (Tailwind hover: alone won't animate bg/shadow) ── */
-  .contact-btn {
-    transition:
-      background-color 0.22s ease,
-      box-shadow 0.22s ease,
-      transform 0.2s ease,
-      border-color 0.22s ease;
+  .contact-section {
+    padding: 64px 0 120px;
   }
 
-  /* ── Light mode: card/aside surfaces ── */
-  :global([data-theme="light"]) .contact-card {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.09);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
   }
 
-  :global([data-theme="light"]) .contact-aside {
-    border-color: rgba(0, 0, 0, 0.09);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
   }
 
-  :global([data-theme="light"]) .contact-btn {
-    border-color: rgba(0, 0, 0, 0.12);
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* ── Form Col ── */
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 40px);
+    line-height: 1.1;
+    margin: 0 0 16px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  
+  h2 em, h2 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .contact-lede {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 40px;
+    max-width: 45ch;
+  }
+
+  .form-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    padding: 12px 16px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 14px 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    background: var(--accent);
+  }
+
+  .form-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-feedback {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  
+  .form-feedback.hidden {
+    display: none;
+  }
+
+  .social-links {
+    margin-top: 48px;
+    display: flex;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+
+  .social-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: var(--accent);
+  }
+
+  /* ── Aside ── */
+  .contact-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .photo-container {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.1);
+    transition: filter 0.4s ease;
+  }
+  
+  .profile-photo:hover {
+    filter: grayscale(0%) contrast(1);
+  }
+
+  .availability-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .availability-info h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .availability-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+
+  .badges {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+
+  .dot.active {
+    background: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+    
+    .photo-container {
+      max-width: 300px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wrap {
+      padding: 0 24px;
+    }
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

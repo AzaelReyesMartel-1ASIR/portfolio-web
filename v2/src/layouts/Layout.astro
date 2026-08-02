@@ -1,8 +1,6 @@
 ---
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
-import Cursor from "../components/ui/Cursor.astro";
-import Background from "../components/ui/Background.astro";
 import { ClientRouter as ViewTransitions } from "astro:transitions";
 import { useTranslations } from "../i18n/utils";
 
@@ -68,18 +66,9 @@ import "../styles/global.css";
                 #contact-form {
                     display: none !important;
                 }
-                /* Disable custom cursor, trailing effects, and back-to-top button */
-                #cursor-dot,
-                #cursor-outline,
-                .c-trail,
+                /* Disable back-to-top button */
                 #back-to-top {
                     display: none !important;
-                }
-                body {
-                    cursor: auto !important;
-                }
-                a, button, input, textarea, select, [role="button"], .cursor-pointer {
-                    cursor: pointer !important;
                 }
                 html {
                     scroll-padding-top: 7.5rem !important;
@@ -110,23 +99,7 @@ import "../styles/global.css";
                 }
             })();
         </script>
-        <!-- Vanta NET canvas layer (z-[-1], pointer-events-none) -->
-        <div
-            id="vanta-bg"
-            class="pointer-events-none fixed inset-0 z-[-1]"
-            aria-hidden="true"
-        >
-        </div>
-        <Background />
-        <!-- CRT / scanlines texture overlay -->
-        <div
-            class="crt-scanlines pointer-events-none fixed inset-0 z-[9998] mix-blend-overlay"
-            style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, #000 4px);"
-            aria-hidden="true"
-        >
-        </div>
         <Header />
-        <Cursor />
         <slot />
         <Footer />
         <!-- Back to top: visibility driven by JS (opacity + transform transition) -->
@@ -153,193 +126,13 @@ import "../styles/global.css";
             </svg>
         </button>
 
-        <!-- Vanta NET init — reactive: MutationObserver recalculates colors on theme change -->
-        <script is:inline>
-            (function () {
-                var DARK = {
-                    color: 0x38bdf8,
-                    backgroundColor: 0x04081a,
-                    maxDistance: 22,
-                    spacing: 18,
-                };
-                var LIGHT = {
-                    color: 0x0f172a,
-                    backgroundColor: 0xf1f5f9,
-                    maxDistance: 24,
-                    spacing: 16,
-                };
-
-                var MOBILE_BREAKPOINT = 768;
-                var vantaEffect = null;
-                var scriptsLoaded = false;
-                var scriptLoadingPromise = null;
-
-                function getThemeOptions() {
-                    var isLight =
-                        document.documentElement.getAttribute("data-theme") ===
-                        "light";
-                    return isLight ? LIGHT : DARK;
-                }
-
-                /** Apply static gradient fallback for mobile — zero GPU cost */
-                function applyMobileFallback(el) {
-                    var isLight =
-                        document.documentElement.getAttribute("data-theme") ===
-                        "light";
-                    el.style.background = isLight
-                        ? "linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%)"
-                        : "linear-gradient(135deg, #04081a 0%, #0c1530 40%, #04081a 100%)";
-                }
-
-                function loadVantaScripts() {
-                    if (scriptsLoaded) return Promise.resolve();
-                    if (scriptLoadingPromise) return scriptLoadingPromise;
-                    scriptLoadingPromise = new Promise(function (resolve, reject) {
-                        var s1 = document.createElement("script");
-                        s1.src = "/js/three.min.js";
-                        s1.async = true;
-                        s1.onload = function () {
-                            var s2 = document.createElement("script");
-                            s2.src = "/js/vanta.net.min.js";
-                            s2.async = true;
-                            s2.onload = function () {
-                                scriptsLoaded = true;
-                                resolve();
-                            };
-                            s2.onerror = reject;
-                            document.head.appendChild(s2);
-                        };
-                        s1.onerror = reject;
-                        document.head.appendChild(s1);
-                    });
-                    return scriptLoadingPromise;
-                }
-
-                function initVanta() {
-                    var el = document.getElementById("vanta-bg");
-                    if (!el) return;
-
-                    /* ── KILL-SWITCH: no WebGL on mobile ── */
-                    if (window.innerWidth < MOBILE_BREAKPOINT || matchMedia('(pointer:coarse)').matches) {
-                        applyMobileFallback(el);
-                        /* Listen for theme changes even on mobile to swap gradient */
-                        var mobileObs = new MutationObserver(function () {
-                            applyMobileFallback(el);
-                        });
-                        mobileObs.observe(document.documentElement, {
-                            attributes: true,
-                            attributeFilter: ["data-theme"],
-                        });
-                        return; /* ← never touch VANTA on mobile */
-                    }
-
-                    function startVanta() {
-                        loadVantaScripts().then(function () {
-                            if (vantaEffect) return;
-
-                            var opts = getThemeOptions();
-                            vantaEffect = window.VANTA.NET({
-                                el: el,
-                                THREE: window.THREE,
-                                mouseControls: true,
-                                touchControls: false,
-                                gyroControls: false,
-                                minHeight: 200,
-                                minWidth: 200,
-                                scale: 1.0,
-                                scaleMobile: 1.0,
-                                color: opts.color,
-                                backgroundColor: opts.backgroundColor,
-                                points: 12,
-                                maxDistance: opts.maxDistance,
-                                spacing: opts.spacing,
-                                showDots: true,
-                            });
-
-                            /* ── Reactive theme observer ── */
-                            var observer = new MutationObserver(function (mutations) {
-                                mutations.forEach(function (m) {
-                                    if (
-                                        m.attributeName === "data-theme" &&
-                                        vantaEffect
-                                    ) {
-                                        var next = getThemeOptions();
-                                        vantaEffect.setOptions({
-                                            color: next.color,
-                                            backgroundColor: next.backgroundColor,
-                                            maxDistance: next.maxDistance,
-                                            spacing: next.spacing,
-                                        });
-                                    }
-                                });
-                            });
-                            observer.observe(document.documentElement, {
-                                attributes: true,
-                                attributeFilter: ["data-theme"],
-                            });
-                        }).catch(function (err) {
-                            console.error("Vanta initialization failed:", err);
-                        });
-                    }
-
-                    if (scriptsLoaded) {
-                        startVanta();
-                    } else {
-                        var runOnInteraction = function () {
-                            cleanupListeners();
-                            startVanta();
-                        };
-                        var cleanupListeners = function () {
-                            window.removeEventListener("scroll", runOnInteraction);
-                            window.removeEventListener("pointermove", runOnInteraction);
-                            window.removeEventListener("touchstart", runOnInteraction);
-                            window.removeEventListener("click", runOnInteraction);
-                            window.removeEventListener("keydown", runOnInteraction);
-                        };
-
-                        window.addEventListener("scroll", runOnInteraction, { passive: true });
-                        window.addEventListener("pointermove", runOnInteraction, { passive: true });
-                        window.addEventListener("touchstart", runOnInteraction, { passive: true });
-                        window.addEventListener("click", runOnInteraction, { passive: true });
-                        window.addEventListener("keydown", runOnInteraction, { passive: true });
-                    }
-                }
-
-                // Initial load binding
-                if (document.readyState === "complete") {
-                    initVanta();
-                } else {
-                    window.addEventListener("load", function () {
-                        initVanta();
-                    });
-                }
-
-                // Transition swap binding (Astro ClientRouter)
-                document.addEventListener("astro:page-load", function () {
-                    if (vantaEffect && typeof vantaEffect.destroy === "function") {
-                        try {
-                            vantaEffect.destroy();
-                        } catch (err) {
-                            console.error("Vanta destroy error:", err);
-                        }
-                        vantaEffect = null;
-                    }
-                    initVanta();
-                });
-            })();
-        </script>
+        <!-- Scripts limpiados (Vanta.js y dependencias de cursor removidas) -->
 
         <script>
             import { initHeader } from "../scripts/header.ts";
-            import { initCursor } from "../scripts/cursor.ts";
-            import { initTerminal } from "../scripts/terminal.ts";
-            import { initTypewriter } from "../scripts/typewriter.ts";
 
             const initAll = () => {
                 initHeader();
-                initCursor();
-                initTerminal();
-                initTypewriter();
             };
 
             // Initialize on initial page load and on subsequent View Transition swaps

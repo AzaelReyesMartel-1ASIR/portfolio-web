@@ -1,0 +1,164 @@
+---
+import { TIMELINE_ITEMS } from "../../data/timeline";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<!-- [ASTRO: Timeline.astro] -->
+<section
+  id="trayectoria"
+  aria-label={lang === "es" ? "Trayectoria" : "Experience"}
+  class="timeline-section cut-section"
+>
+  <div class="wrap">
+
+    <div class="section-label">{lang === "es" ? "// Trayectoria" : "// Timeline"}</div>
+    <h2>{lang === "es" ? "Experiencia y formación" : "Experience & Education"}</h2>
+
+    <div class="timeline-list">
+      {TIMELINE_ITEMS.map((item) => (
+        <article class="timeline-row">
+          <div class="timeline-date">
+            {item.yearLabel}
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-role">{t(`timeline.${item.id}.role` as any)}</h3>
+            <p class="timeline-org">
+              {(item.organization === "CIFP Villa de Agüimes" || item.organization === "Bitbox SL" || item.organization === "Empire Systems" || item.organization === "Cloud Canary Services") ? item.organization : t(`timeline.${item.id}.organization` as any)} 
+              <span class="timeline-period">· {t(`timeline.${item.id}.period` as any)}</span>
+            </p>
+            {item.details.length > 0 && (
+              <ul class="timeline-details">
+                {item.details.map((_, dIndex) => (
+                  <li>{t(`timeline.${item.id}.detail.${dIndex}` as any)}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .timeline-section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    margin: 0 0 40px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* ── Lista Timeline ── */
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding-top: 4px; /* Alineación óptica con el h3 */
+  }
+
+  .timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .timeline-org {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .timeline-period {
+    color: var(--muted);
+  }
+
+  .timeline-details {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-details li {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .timeline-details li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 24px 0;
+    }
+    
+    .timeline-date {
+      color: var(--muted);
+    }
+    
+    .wrap {
+      padding: 0 24px;
+    }
+  }
+</style>

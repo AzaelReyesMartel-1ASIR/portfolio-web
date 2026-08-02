@@ -10,39 +10,52 @@ interface FooterLink {
 }
 
 const quickLinks: FooterLink[] = [
-  { href: `/${lang === 'es' ? '' : lang + '/'}#inicio`,       label: t('nav.home') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#sobre-mi`,     label: t('nav.about') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#skills`,       label: t('nav.skills') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#proyectos`,    label: t('nav.projects') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#certificates`, label: t('nav.certificates') },
-  { href: `/${lang === 'es' ? '' : lang + '/'}#contacto`,     label: t('nav.contact') },
+  { href: `/${lang === "es" ? "" : lang + "/"}#inicio`, label: t("nav.home") },
+  {
+    href: `/${lang === "es" ? "" : lang + "/"}#sobre-mi`,
+    label: t("nav.about"),
+  },
+  {
+    href: `/${lang === "es" ? "" : lang + "/"}#skills`,
+    label: t("nav.skills"),
+  },
+  {
+    href: `/${lang === "es" ? "" : lang + "/"}#proyectos`,
+    label: t("nav.projects"),
+  },
+  {
+    href: `/${lang === "es" ? "" : lang + "/"}#certificates`,
+    label: t("nav.certificates"),
+  },
+  {
+    href: `/${lang === "es" ? "" : lang + "/"}#contacto`,
+    label: t("nav.contact"),
+  },
 ];
 ---
 
 <!-- [ASTRO: Footer.astro] -->
-<footer class="footer-root" aria-label={t('footer.aria')}>
+<footer class="footer-root" aria-label={t("footer.aria")}>
   <div class="footer-inner">
-
     <!-- Col izquierda: CTA + descripción -->
     <div class="footer-cta">
       <p class="footer-heading">
-        {lang === 'es' ? '¿Construimos algo?' : "Let's build something."}
+        {lang === "es" ? "¿Construimos algo?" : "Let's build something."}
       </p>
       <p class="footer-sub">
-        {lang === 'es'
-          ? 'Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.'
-          : 'Open to freelance projects, remote work, and technical collaboration.'}
+        {
+          lang === "es"
+            ? "Abierto a proyectos freelance, trabajo en remoto y colaboración técnica."
+            : "Open to freelance projects, remote work, and technical collaboration."
+        }
       </p>
     </div>
 
     <!-- Col derecha: links de contacto + nav rápida -->
     <div class="footer-right">
       <nav aria-label="Contacto rápido" class="footer-contact-links">
-        <a
-          href="mailto:azadaw2004@gmail.com"
-          class="footer-link"
-        >
-          {lang === 'es' ? 'Email directo' : 'Email'}
+        <a href="mailto:azadaw2004@gmail.com" class="footer-link">
+          {lang === "es" ? "Email directo" : "Email"}
         </a>
         <a
           href="https://github.com/AzaelReyesMartel-1ASIR"
@@ -53,7 +66,7 @@ const quickLinks: FooterLink[] = [
           GitHub
         </a>
         <a
-          href="https://linkedin.com/in/azaelreyesmartel"
+          href="https://www.linkedin.com/in/azael-reyes-a18996329/"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link"
@@ -72,7 +85,6 @@ const quickLinks: FooterLink[] = [
         }
       </nav>
     </div>
-
   </div>
 
   <!-- Pie: copyright + legal -->
@@ -81,10 +93,10 @@ const quickLinks: FooterLink[] = [
       © {new Date().getFullYear()} Azael Reyes Martel
     </span>
     <a
-      href={`/${lang === 'es' ? '' : lang + '/'}legal`}
+      href={`/${lang === "es" ? "" : lang + "/"}legal`}
       class="footer-legal-link"
     >
-      {t('footer.legal')}
+      {t("footer.legal")}
     </a>
   </div>
 </footer>
@@ -150,7 +162,9 @@ const quickLinks: FooterLink[] = [
     text-decoration: none;
     border-bottom: 1px solid var(--line);
     padding-bottom: 2px;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .footer-link:hover {
@@ -203,7 +217,9 @@ const quickLinks: FooterLink[] = [
     color: var(--muted);
     text-decoration: none;
     border-bottom: 1px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .footer-legal-link:hover {
