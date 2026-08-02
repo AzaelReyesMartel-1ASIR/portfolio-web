@@ -239,7 +239,7 @@ const navItems: NavItem[] = [
     id="mobile-menu"
     aria-label="Navegación móvil"
     data-open="false"
-    class="max-h-0 overflow-hidden border-t border-transparent opacity-0 backdrop-blur-xl transition-all duration-300 ease-in-out lg:hidden"
+    class="max-h-0 overflow-hidden border-t border-transparent opacity-0 backdrop-blur-xl transition-all duration-300 ease-in-out min-[1150px]:hidden"
   >
     <ul class="mx-auto flex w-full max-w-[920px] flex-col gap-1 px-8 py-3">
       {
@@ -325,6 +325,7 @@ const navItems: NavItem[] = [
     letter-spacing: 0.02em;
     text-decoration: none;
     transition: color 0.2s ease;
+    white-space: nowrap;
   }
 
   .header-logo:hover {
@@ -346,6 +347,7 @@ const navItems: NavItem[] = [
     text-decoration: none;
     transition: color 0.2s ease;
     padding-bottom: 2px;
+    white-space: nowrap;
   }
 
   .header-link::after {
@@ -527,7 +529,7 @@ const navItems: NavItem[] = [
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 2.5rem; /* Respiran más los enlaces */
+    gap: 1.25rem; /* Reducido para evitar saltos de línea */
   }
 
   .desktop-utils {
@@ -540,7 +542,7 @@ const navItems: NavItem[] = [
     display: inline-flex;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1150px) {
     .desktop-nav {
       display: flex;
     }
