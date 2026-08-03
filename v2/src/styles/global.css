@@ -135,8 +135,16 @@ select {
    tipo cortina de cine — clip-path desde el
    centro hacia los lados al entrar en viewport.
    Activado por cut.ts vía IntersectionObserver.
+
+   Patrón "no-js / js":
+   - Sin JS: <html> nunca tiene la clase .js →
+     .cut-section .wrap NO tiene opacity:0 ni
+     clip-path → el contenido es siempre visible.
+   - Con JS: el script inline en Layout.astro añade
+     .js a <html> antes del primer paint → las
+     secciones arrancan ocultas y cut.ts las revela.
    ────────────────────────────────────────────── */
-.cut-section .wrap {
+.js .cut-section .wrap {
   clip-path: inset(0 50% 0 50%);
   opacity: 0;
   transition:
@@ -208,4 +216,26 @@ select {
 
 .fade-in-up {
   animation: fadeInUp 0.6s ease both;
+}
+
+/* ──────────────────────────────────────────────
+   Accesibilidad: reduced motion
+   Desactiva las animaciones cosméticas para
+   usuarios que prefieren movimiento reducido.
+   También evita el destello opacity:0 inicial.
+   ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .dot-pulse {
+    animation: none;
+  }
+
+  .js .cut-section .wrap {
+    transition: none;
+  }
 }

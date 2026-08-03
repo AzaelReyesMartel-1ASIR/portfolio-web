@@ -25,6 +25,9 @@ import "../styles/global.css";
 <html lang={lang}>
     <head>
         <meta charset="utf-8" />
+        <!-- Progressive enhancement: add .js class ASAP so .js .cut-section can gate hidden state.
+             Without JS this never runs → sections are always visible (no opacity:0 trap). -->
+        <script is:inline>document.documentElement.classList.add('js');</script>
         <script is:inline>
             const savedY = sessionStorage.getItem("langLockY");
             if (savedY) {
@@ -62,6 +65,16 @@ import "../styles/global.css";
                 .reveal {
                     opacity: 1 !important;
                     transform: none !important;
+                }
+                /* Hero fade-in-up: skip animation so content is immediately visible */
+                .fade-in-up {
+                    animation: none !important;
+                    opacity: 1 !important;
+                    transform: none !important;
+                }
+                /* Disable pulsing dot animation (purely cosmetic) */
+                .dot-pulse {
+                    animation: none !important;
                 }
                 /* Hide JS-dependent interactive contact form since it can't execute fetch */
                 #contact-form {
