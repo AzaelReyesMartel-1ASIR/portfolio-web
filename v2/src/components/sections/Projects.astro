@@ -11,6 +11,7 @@ const t = useTranslations(lang);
   id="proyectos"
   aria-label={lang === "es" ? "Proyectos" : "Projects"}
   class="projects-section cut-section"
+  data-reveal-dir="bottom"
 >
   <div class="wrap">
 
@@ -48,10 +49,10 @@ const t = useTranslations(lang);
             {project.link && (
               <a
                 href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={project.isCaseStudy ? undefined : "_blank"}
+                rel={project.isCaseStudy ? undefined : "noopener noreferrer"}
                 class="project-link"
-                aria-label={`${t('projects.view-code')} ${project.title}`}
+                aria-label={`${project.isCaseStudy ? t('projects.view-case') : t('projects.view-code')} ${project.title}`}
               >
                 {project.isCaseStudy ? t('projects.view-case') : t('projects.view-code')}
               </a>

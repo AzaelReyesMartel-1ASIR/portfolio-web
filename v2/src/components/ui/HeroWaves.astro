@@ -2,92 +2,186 @@
 /**
  * HeroWaves.astro
  *
- * Fondo animado del hero: 6 anillos concéntricos que nacen en la esquina
- * superior izquierda y se expanden en diagonal hacia la esquina inferior
- * derecha, disolviéndose antes de tapar el contenido.
+ * Fondo animado del hero: Curvas basadas en SVG (sssurf.svg), salen desde la
+ * esquina inferior y se integran en el fondo con un gradiente hacia la transparencia.
  *
- * Implementación de referencia: mockup-hero-oleaje-esquina.html
- * Solo usa transform y opacity — cero filtros, cero blur.
- * aria-hidden: no aporta información, es puramente decorativo.
+ * Animación de ENTRADA única: slide-up y fade-in.
+ * Parallax suave al mover el cursor sobre el hero (translate del grupo).
+ * El gradiente usa var(--accent) para el color, terminando en opacity 0.
  */
+
+const PATH_D = "M-10,10C18.399122807017548,11.25,71.60087719298245,20.166666666666668,126.3157894736842,16C181.03070175438597,11.833333333333332,200,-10.625,252.6315789473684,-10C305.2631578947368,-9.375,326.31578947368416,17.333333333333332,378.9473684210526,19C431.57894736842104,20.666666666666668,452.6315789473684,-2.4166666666666665,505.2631578947368,-2C557.8947368421052,-1.5833333333333335,578.9473684210526,20.375,631.578947368421,21C684.2105263157895,21.625,705.2631578947368,-0.4583333333333335,757.8947368421052,1C810.5263157894736,2.4583333333333335,831.578947368421,27.166666666666668,884.2105263157895,28C936.8421052631579,28.833333333333332,957.8947368421052,4.791666666666667,1010.5263157894736,5C1063.157894736842,5.208333333333333,1084.2105263157896,28.166666666666668,1136.842105263158,29C1189.4736842105262,29.833333333333332,1210.5263157894738,7.333333333333334,1263.157894736842,9C1315.7894736842104,10.666666666666666,1336.842105263158,36.583333333333336,1389.4736842105262,37C1442.1052631578946,37.416666666666664,1463.157894736842,10.166666666666666,1515.7894736842104,11C1568.4210526315787,11.833333333333334,1589.473684210526,39.75,1642.1052631578946,41C1694.7368421052631,42.25,1715.7894736842104,16.583333333333332,1768.421052631579,17C1821.0526315789475,17.416666666666668,1842.1052631578948,42.583333333333336,1894.7368421052631,43C1947.3684210526314,43.416666666666664,1968.4210526315787,18.583333333333332,2021.0526315789473,19C2073.684210526316,19.416666666666668,2094.7368421052633,43.541666666666664,2147.3684210526317,45C2200,46.458333333333336,2221.0526315789475,25.166666666666668,2273.684210526316,26C2326.315789473684,26.833333333333332,2321.6008771929824,-28.91666666666667,2400,49C2478.3991228070176,126.91666666666667,3254.1666666666665,222.70833333333331,2650,400C2045.8333333333335,577.2916666666667,156.25,795.8333333333334,-500,900";
+
+const waves = [
+  { opacity: "0.05", y: 113 },
+  { opacity: "0.29", y: 226 },
+  { opacity: "0.53", y: 339 },
+  { opacity: "0.76", y: 452 },
+  { opacity: "1.00", y: 565 },
+];
 ---
 
-<div class="ripple-origin" aria-hidden="true">
-  <div class="ripple"></div>
-  <div class="ripple"></div>
-  <div class="ripple"></div>
-  <div class="ripple"></div>
-  <div class="ripple"></div>
-  <div class="ripple"></div>
-</div>
-<div class="fade-mask" aria-hidden="true"></div>
+<svg
+  class="hero-waves"
+  aria-hidden="true"
+  viewBox="0 0 2400 800"
+  preserveAspectRatio="xMaxYMax slice"
+  xmlns="http://www.w3.org/2000/svg"
+  style="opacity: 0.20; max-height: 55vh; mask-image: linear-gradient(to bottom, transparent 0%, black 60%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);"
+>
+  <defs>
+    <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="sssurf-grad">
+      <stop stop-color="var(--accent)" stop-opacity="1" offset="0%"></stop>
+      <stop stop-color="var(--bg)" stop-opacity="0" offset="100%"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Centramos un poco el vector inicial si es necesario mediante el transform matrix original de sssurf -->
+  <g id="wave-group" fill="url(#sssurf-grad)" transform="matrix(1,0,0,1,10.7,16)">
+    {waves.map((wave, i) => (
+      <g class="wave-animator">
+        <g class="wave-sway" style={`animation-delay: ${i * -2.5}s; animation-duration: ${12 + i * 2}s`}>
+          <path
+            class="wave"
+            d={PATH_D}
+            transform={`matrix(1,0,0,1,0,${wave.y})`}
+            data-op={wave.opacity}
+          />
+        </g>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<script>
+  function initWaves(): void {
+    const svg = document.querySelector<SVGSVGElement>(".hero-waves");
+    const group = document.getElementById("wave-group");
+    if (!svg || !group) return;
+
+    // ── Animación de entrada: slide y fade-in ──────────────────────
+    const animators = svg.querySelectorAll<SVGGElement>(".wave-animator");
+    const paths = svg.querySelectorAll<SVGPathElement>(".wave");
+    
+    animators.forEach((anim, i) => {
+      const path = paths[i];
+      const targetOpacity = path.getAttribute("data-op") || "1";
+      
+      // Estado inicial pre-animación
+      anim.style.transform = `translateY(150px)`;
+      path.style.opacity = "0";
+      
+      // Reflow
+      anim.getBoundingClientRect();
+      
+      // Aplicar transición
+      anim.style.transition = `transform 1.6s cubic-bezier(.16,1,.3,1) ${i * 0.15}s`;
+      path.style.transition = `opacity 1.6s ease ${i * 0.15}s`;
+      
+      anim.style.transform = `translateY(0)`;
+      path.style.opacity = targetOpacity;
+    });
+
+    // ── Parallax suave al mover el cursor ─────────────────
+    const hero = svg.closest<HTMLElement>(".hero-section");
+    if (!hero) return;
+
+    const MAX_SHIFT = 18; 
+    let rafId = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    function lerp(a: number, b: number, t: number): number {
+      return a + (b - a) * t;
+    }
+
+    function tick(): void {
+      currentX = lerp(currentX, targetX, 0.05);
+      currentY = lerp(currentY, targetY, 0.05);
+      
+      // El SVG original tiene un transform matrix inicial, añadimos translate encima
+      group.style.transform = `translate(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px) matrix(1,0,0,1,10.7,16)`;
+      
+      rafId = requestAnimationFrame(tick);
+    }
+
+    hero.addEventListener("mousemove", (e: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      targetX = nx * MAX_SHIFT;
+      targetY = ny * MAX_SHIFT;
+      if (!rafId) tick();
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      targetX = 0;
+      targetY = 0;
+    });
+  }
+
+  document.addEventListener("astro:page-load", initWaves);
+</script>
 
 <style>
-  /* Punto de origen: esquina superior izquierda del hero */
-  .ripple-origin {
+  .hero-waves {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
+    bottom: -10px; /* Un poco solapado con el borde inferior */
+    right: 0;
+    width: 100%;
+    min-width: 1400px; /* Para que en desktop las ondas no se queden cortas */
+    height: auto;
     z-index: 0;
     pointer-events: none;
+    overflow: hidden;
+    opacity: 0.15; /* Reducido drásticamente para que sea solo un fondo sutil */
+    /* Difuminar la parte superior para que no corte abruptamente ni tape el texto */
+    mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
   }
 
-  /* Cada anillo parte de 60×60px centrado en el origen (translate -50%,-50%)
-     y se escala hasta 36× su tamaño inicial vía keyframes */
-  .ripple {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 60px;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0);
+  /* Estado inicial antes del JS: invisible */
+  .wave-animator {
+    transform: translateY(150px);
+  }
+  .wave {
     opacity: 0;
-    animation: rippleOut 12s ease-out infinite;
   }
 
-  /* Retardos escalonados de 2s — 6 anillos × 2s = 12s = 1 ciclo completo continuo */
-  .ripple:nth-child(1) { animation-delay: 0s;  }
-  .ripple:nth-child(2) { animation-delay: 2s;  }
-  .ripple:nth-child(3) { animation-delay: 4s;  }
-  .ripple:nth-child(4) { animation-delay: 6s;  }
-  .ripple:nth-child(5) { animation-delay: 8s;  }
-  .ripple:nth-child(6) { animation-delay: 10s; }
-
-  /* La animación rippleOut se define en global.css para evitar duplicados.
-     Si por algún motivo no estuviera disponible, se declara aquí como fallback: */
-  @keyframes rippleOut {
-    0% {
-      transform: translate(-50%, -50%) scale(0);
-      opacity: 0;
+  /* Animación continua de ola (arriba y abajo + ligero lado) */
+  @keyframes wave-sway-anim {
+    0%, 100% {
+      transform: translate(0, 0);
     }
-    6% {
-      opacity: 0.14;
-    }
-    80% {
-      opacity: 0.05;
-    }
-    100% {
-      transform: translate(-50%, -50%) scale(36);
-      opacity: 0;
+    50% {
+      transform: translate(-30px, -25px); /* Movimiento diagonal sutil hacia arriba */
     }
   }
 
-  /* Máscara de desvanecido diagonal: las ondas se disuelven antes de llegar
-     a la esquina opuesta o de tapar el texto principal */
-  .fade-mask {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      135deg,
-      transparent 0%,
-      transparent 62%,
-      var(--bg) 99%
-    );
+  .wave-sway {
+    animation: wave-sway-anim 12s ease-in-out infinite;
+  }
+
+  @media (max-width: 768px) {
+    .hero-waves {
+      min-width: 1000px; /* Se escalan proporcionalmente */
+    }
+  }
+
+  /* reduced-motion: entrada instantánea */
+  @media (prefers-reduced-motion: reduce) {
+    .wave-animator {
+      transform: translateY(0) !important;
+      transition: none !important;
+    }
+    .wave {
+      /* Reactiva a través de css variables si es necesario, pero el fallback JS hará su trabajo o podemos setearlo en css */
+      transition: none !important;
+    }
+    #wave-group {
+      transform: matrix(1,0,0,1,10.7,16) !important;
+    }
   }
 </style>

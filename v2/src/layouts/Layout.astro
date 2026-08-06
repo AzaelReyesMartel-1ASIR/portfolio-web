@@ -52,7 +52,6 @@ import "../styles/global.css";
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
         <title>{title}</title>
         <link rel="preload" href="/fonts/Fraunces-500.woff2" as="font" type="font/woff2" crossorigin />
         <ViewTransitions />
@@ -113,6 +112,8 @@ import "../styles/global.css";
                 }
             })();
         </script>
+        <div class="noise-bg noise-dark" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdhJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC42NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNhKScgb3BhY2l0eT0nMC4xNScvPjwvc3ZnPg==');"></div>
+        <div class="noise-bg noise-light" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdiJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNiKScgb3BhY2l0eT0nMC4xMicvPjwvc3ZnPg==');"></div>
         <Header />
         <slot />
         <Footer />
@@ -247,3 +248,29 @@ import "../styles/global.css";
         </script>
     </body>
 </html>
+<style is:global>
+    /* Efecto premium de grano/ruido de fondo en toda la web */
+    .noise-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+    }
+    
+    /* El ruido oscuro se muestra por defecto */
+    .noise-dark {
+        display: block;
+    }
+    /* El ruido claro está oculto por defecto */
+    .noise-light {
+        display: none;
+    }
+
+    /* Cuando el tema es light, invertimos la visibilidad */
+    :global([data-theme="light"]) .noise-dark {
+        display: none !important;
+    }
+    :global([data-theme="light"]) .noise-light {
+        display: block !important;
+    }
+</style>

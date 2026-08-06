@@ -27,6 +27,7 @@ const learningStack = [
   id="skills"
   aria-label={lang === "es" ? "Stack técnico" : "Technical stack"}
   class="skills-section cut-section"
+  data-reveal-dir="right"
 >
   <div class="wrap">
 
@@ -36,7 +37,7 @@ const learningStack = [
     <!-- Bloque producción -->
     <div class="stack-block">
       <div class="stack-block-label" role="heading" aria-level={3}>
-        {lang === "es" ? "// Stack en producción" : "// Production stack"}
+        {lang === "es" ? "/** Stack en producción */" : "/** Production stack */"}
       </div>
       <div class="stack-list" role="list">
         {productionStack.map(({ cat, items }) => (
@@ -51,7 +52,7 @@ const learningStack = [
     <!-- Bloque aprendizaje activo — separado visualmente y en texto -->
     <div class="stack-block learning-block">
       <div class="stack-block-label learning-label" role="heading" aria-level={3}>
-        {lang === "es" ? "// Aprendizaje activo" : "// Active learning"}
+        {lang === "es" ? "/** Aprendizaje activo */" : "/** Active learning */"}
         <span class="learning-badge">
           {lang === "es" ? "en progreso" : "in progress"}
         </span>

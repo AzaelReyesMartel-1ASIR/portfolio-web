@@ -14,14 +14,16 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: "caso-estudio-00",
     number: "00",
-    title: "Caso de estudio: negocio local",
+    title: "Caso de estudio: Gabinete La Buena Suerte",
     isCaseStudy: true,
     description:
-      "Primer cliente real (nombre reservado por privacidad): web desde cero para un negocio local, con SEO técnico, Google Ads y corrección de un bug de tracking que bloqueaba las conversiones.",
+      "Web desde cero para Juan Medina (Gabinete La Buena Suerte): SEO técnico, Google Ads y corrección de un bug de tracking CSP que bloqueaba las conversiones. Lighthouse 100/100/100/100. Entre los primeros resultados de Google Maps buscando «gabinete tarot». Google Business Profile con 32 reseñas a 5.0.",
+    descriptionEn:
+      "Website from scratch for Juan Medina (Gabinete La Buena Suerte): technical SEO, Google Ads and fix of a CSP tracking bug that was silently blocking conversions. Lighthouse 100/100/100/100. Among the top Google Maps results searching «gabinete tarot». Google Business Profile with 32 reviews at 5.0.",
     details:
       "Desarrollo completo en HTML, CSS y JavaScript puros — sin frameworks. Optimización a Lighthouse 100/100/100/100, configuración de Google Ads (Smart Campaign) desde cero, y diagnóstico de un problema real de tracking (conflicto gtag + CSP) que bloqueaba las conversiones — corregido con antes/después verificable. Reclamación de directorios NAP en curso.",
     stack: ["HTML", "CSS", "JavaScript", "SEO técnico", "Google Ads", "Lighthouse 100/100/100/100"],
-    link: null, 
+    link: "/proyectos/gabinete-la-buena-suerte",
   },
   {
     id: "lotusblack-ecommerce",

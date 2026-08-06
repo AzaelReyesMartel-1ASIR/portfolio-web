@@ -28,16 +28,16 @@
     "whoami": "$ whoami"
   },
   "about": {
-    "section-label": "// Sobre mí",
+    "section-label": "/** Sobre mí */",
     "heading": "Infraestructura antes que interfaz",
     "profile-title": "Perfil SysAdmin + Backend orientado a producción"
   },
   "skills": {
-    "section-label": "// Stack técnico",
+    "section-label": "/** Stack técnico */",
     "heading": "Herramientas y tecnologías"
   },
   "projects": {
-    "section-label": "// Proyectos",
+    "section-label": "/** Proyectos */",
     "heading": "Trabajo centrado en arquitectura real",
     "view-code": "Ver código →",
     "view-demo": "Ver demo →",
@@ -73,8 +73,8 @@
     }
   },
   "contact": {
-    "section-label": "// Contacto",
-    "heading": "¿Construimos algo?",
+    "section-label": "/** Contacto */",
+    "heading": "¿Tienes un reto técnico o un negocio que necesita web?",
     "subheading": "Abierto a proyectos freelance, trabajo en remoto y colaboración técnica.",
     "availability": "Disponibilidad",
     "email-label": "Email directo",
@@ -83,8 +83,8 @@
     "availability-fl": "Freelance: abierto",
     "cv-download": "Descargar CV (PDF)",
     "aria": "Sección de contacto",
-    "label": "// Contacto",
-    "heading.em": "juntos.",
+    "label": "/** Contacto */",
+    "heading.em": "",
     "body": "Déjame un mensaje para hablar de proyectos o consultar disponibilidad.",
     "form.name": "Nombre",
     "form.email": "Email",
@@ -108,7 +108,7 @@
   },
   "certificates": {
     "aria": "Certificaciones",
-    "label": "// Certificaciones",
+    "label": "/** Certificaciones */",
     "title": "Certificaciones y diplomas",
     "datacamp.python": "Python Data Science",
     "datacamp.openai": "OpenAI API Foundations",

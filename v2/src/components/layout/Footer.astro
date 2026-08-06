@@ -49,6 +49,13 @@ const quickLinks: FooterLink[] = [
             : "Open to freelance projects, remote work, and technical collaboration."
         }
       </p>
+      <a
+        href={`/${lang === "es" ? "" : lang + "/"}proyectos/gabinete-la-buena-suerte`}
+        class="footer-cta-btn mt-4 inline-flex items-center gap-2"
+      >
+        {lang === "es" ? "Ver caso real: Gabinete" : "View Case Study: Gabinete"}
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
     </div>
 
     <!-- Col derecha: links de contacto + nav rápida -->
@@ -137,6 +144,34 @@ const quickLinks: FooterLink[] = [
     color: var(--muted);
     margin: 0;
     line-height: 1.5;
+  }
+
+  .footer-cta-btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--ink);
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .footer-cta-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(201, 98, 47, 0.25);
+  }
+
+  :global([data-theme="light"]) .footer-cta-btn {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  :global([data-theme="light"]) .footer-cta-btn:hover {
+    background: var(--accent);
   }
 
   /* Col derecha */

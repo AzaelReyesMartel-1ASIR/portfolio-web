@@ -14,7 +14,6 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { href: `/${lang === "es" ? "" : lang + "/"}#inicio`,      label: t("nav.home") },
   { href: `/${lang === "es" ? "" : lang + "/"}#sobre-mi`,    label: t("nav.about") },
   { href: `/${lang === "es" ? "" : lang + "/"}#skills`,      label: t("nav.skills") },
   { href: `/${lang === "es" ? "" : lang + "/"}#certificates`,label: t("nav.certificates") },
@@ -51,7 +50,7 @@ const navItems: NavItem[] = [
     </div>
   </noscript>
 
-  <div class="mx-auto flex h-18 w-full max-w-[920px] items-center justify-between gap-4 px-8">
+  <div class="mx-auto flex h-18 w-full max-w-[920px] items-center justify-between px-8">
 
     <!-- Logo -->
     <a
@@ -59,9 +58,8 @@ const navItems: NavItem[] = [
       class="header-logo"
       aria-label="Ir al inicio"
     >
+      <img src="/favicon.svg" alt="Pikachu" class="h-5 w-5" />
       <span class="logo-name">Azael Reyes</span>
-      <span class="logo-sep" aria-hidden="true"> — </span>
-      <span class="logo-tag">dev.log</span>
     </a>
 
     <!-- Nav desktop -->
@@ -70,14 +68,30 @@ const navItems: NavItem[] = [
       class="desktop-nav"
     >
       {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class="header-link"
-          >
-            {item.label}
-          </a>
-        ))
+        navItems.map((item) => {
+          if (item.label === t("nav.projects")) {
+            return (
+              <div class="nav-dropdown-group">
+                <a href={item.href} class="header-link">
+                  {item.label}
+                </a>
+                <div class="nav-dropdown">
+                  <a href={`/${lang === "es" ? "" : lang + "/"}proyectos/gabinete-la-buena-suerte`} class="nav-dropdown-cta">
+                    {lang === 'es' ? '✦ Caso Real' : '✦ Case Study'}
+                  </a>
+                </div>
+              </div>
+            );
+          }
+          return (
+            <a
+              href={item.href}
+              class="header-link"
+            >
+              {item.label}
+            </a>
+          );
+        })
       }
     </nav>
 
@@ -108,7 +122,7 @@ const navItems: NavItem[] = [
 
       <!-- CV -->
       <a
-        href="/CV/AZAELREYESMARTELCV-v2.pdf"
+        href="/CV/AZAEL_REYES_MARTEL_CV-v3.pdf"
         target="_blank"
         rel="noopener noreferrer"
         class="cv-btn"
@@ -251,6 +265,15 @@ const navItems: NavItem[] = [
             >
               {item.label}
             </a>
+            {item.label === t("nav.projects") && (
+              <a
+                href={`/${lang === "es" ? "" : lang + "/"}proyectos/gabinete-la-buena-suerte`}
+                class="mobile-menu-link inline-flex w-full rounded-md px-3 py-2 pl-7 font-mono text-sm transition-colors duration-200"
+                style="color: var(--accent);"
+              >
+                ↳ {lang === 'es' ? 'Caso Real' : 'Case Study'}
+              </a>
+            )}
           </li>
         ))
       }
@@ -280,7 +303,7 @@ const navItems: NavItem[] = [
             </a>
           </div>
           <a
-            href="/CV/AZAELREYESMARTELCV-v2.pdf"
+            href="/CV/AZAEL_REYES_MARTEL_CV-v3.pdf"
             target="_blank"
             rel="noopener noreferrer"
             class="cv-btn"
@@ -326,6 +349,10 @@ const navItems: NavItem[] = [
     text-decoration: none;
     transition: color 0.2s ease;
     white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .header-logo:hover {
@@ -529,13 +556,60 @@ const navItems: NavItem[] = [
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 1.25rem; /* Reducido para evitar saltos de línea */
+    gap: 2rem; /* Recuperamos un gran espaciado gracias al nuevo espacio libre */
+  }
+
+  /* ── Dropdown Proyectos ── */
+  .nav-dropdown-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+  }
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    visibility: hidden;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+  }
+  .nav-dropdown-group:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(4px);
+    pointer-events: auto;
+  }
+  .nav-dropdown-cta {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  .nav-dropdown-cta:hover {
+    color: color-mix(in srgb, var(--accent) 70%, white);
+  }
+  :global([data-theme="light"]) .nav-dropdown {
+    background: var(--bg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
   }
 
   .desktop-utils {
     display: none;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
   }
 
   .mobile-toggle-btn {

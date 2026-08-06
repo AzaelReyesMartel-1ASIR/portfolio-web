@@ -19,7 +19,7 @@ const t = useTranslations(lang);
       
       <!-- Izquierda: Formulario -->
       <div class="contact-form-col">
-        <h2>{t("contact.heading")} {t("contact.heading.em")}</h2>
+        <h2>{t("contact.heading")}</h2>
         <p class="contact-lede">
           {t("contact.body")}
         </p>
@@ -66,16 +66,6 @@ const t = useTranslations(lang);
           <h3>{t("contact.availability")}</h3>
           <p>{t("contact.availability.body")}</p>
           
-          <div class="badges">
-            <span class="badge">
-              <span class="dot active"></span>
-              {t("contact.availability.b2b")}
-            </span>
-            <span class="badge">
-              <span class="dot active"></span>
-              {t("contact.availability.freelance")}
-            </span>
-          </div>
         </div>
       </aside>
       
@@ -283,33 +273,7 @@ const t = useTranslations(lang);
     margin: 0 0 8px;
   }
 
-  .badges {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--line);
-  }
-
-  .dot.active {
-    background: var(--accent);
-  }
 
   @media (max-width: 860px) {
     .contact-grid {
