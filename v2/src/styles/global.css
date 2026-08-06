@@ -4,51 +4,40 @@
 /* Configure Tailwind dark mode variant to use data-theme selector */
 @variant dark (html:not([data-theme="light"]) &);
 
-/* ──────────────────────────────────────────────
-   Tailwind v4 theme tokens — sistema editorial
-   ────────────────────────────────────────────── */
+/* --- Tailwind v4 theme tokens --- */
 @theme {
   --font-display: "Fraunces", serif;
   --font-body:    "Space Grotesk", sans-serif;
   --font-mono:    "IBM Plex Mono", monospace;
 }
 
-/* ──────────────────────────────────────────────
-   CSS Custom Properties — DARK (default)
-   Fondo oscuro cálido, texto crema cálido,
-   único acento terracota.
-   ────────────────────────────────────────────── */
+/* --- CSS Custom Properties - DARK (Default) --- */
 :root {
   --bg:       #171310;
   --bg-alt:   #1e1a17;
   --ink:      #f4efe8;
   --ink-soft: #c9c3b8;
-  --muted:    #8c8176;  /* ≈4.84:1 sobre #171310 — pasa AA */
-  --line:     rgba(244, 239, 232, 0.25); /* Subido de 0.12 a 0.25 para destacar más */
-  --accent: #3c8993; /* Petrol blue, adjusted for 4.5:1 contrast against #171310 */
+  --muted:    #8c8176;
+  --line:     rgba(244, 239, 232, 0.25);
+  --accent: #3c8993;
   --accent-glow: rgba(60, 137, 147, 0.15);
   --card:     #1e1a17;
 }
 
-/* ──────────────────────────────────────────────
-   CSS Custom Properties — LIGHT
-   Pergamino cálido, no blanco plano.
-   ────────────────────────────────────────────── */
+/* --- CSS Custom Properties - LIGHT --- */
 [data-theme="light"] {
   --bg:       #f6f4ef;
   --bg-alt:   #eeeae1;
   --ink:      #17140f;
   --ink-soft: #4a4640;
-  --muted:    #6b6459;  /* oscurecido de #837c6f — pasa AA 4.5:1 */
-  --line:     rgba(23, 20, 15, 0.25); /* Subido de 0.13 a 0.25 para destacar más */
-  --accent: #3b3f8f; /* Deep Indigo, 8.33:1 contrast against #f6f4ef */
+  --muted:    #6b6459;
+  --line:     rgba(23, 20, 15, 0.25);
+  --accent: #3b3f8f;
   --accent-glow: rgba(59, 63, 143, 0.15);
   --card:     #ffffff;
 }
 
-/* ──────────────────────────────────────────────
-   color-scheme para browser chrome (scrollbar, inputs)
-   ────────────────────────────────────────────── */
+/* --- Color scheme --- */
 html:not([data-theme="light"]) {
   color-scheme: dark;
 }
@@ -57,19 +46,13 @@ html:not([data-theme="light"]) {
   color-scheme: light;
 }
 
-/* ──────────────────────────────────────────────
-   Theme icon toggle (CSS-driven, no flash)
-   #icon-sun  → visible en DARK mode (click → light)
-   #icon-moon → visible en LIGHT mode (click → dark)
-   ────────────────────────────────────────────── */
+/* --- Theme icon toggle --- */
 html:not([data-theme="light"]) #icon-sun  { display: block !important; }
 html:not([data-theme="light"]) #icon-moon { display: none  !important; }
 [data-theme="light"]           #icon-sun  { display: none  !important; }
 [data-theme="light"]           #icon-moon { display: block !important; }
 
-/* ──────────────────────────────────────────────
-   Base reset
-   ────────────────────────────────────────────── */
+/* --- Base reset --- */
 *,
 *::before,
 *::after {
@@ -90,7 +73,6 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* cursor: auto — cursor del sistema siempre visible */
   cursor: auto;
   transition:
     background-color 0.35s ease,
@@ -120,30 +102,14 @@ select {
   cursor: pointer;
 }
 
-/* ──────────────────────────────────────────────
-   Utilidad: dual-image dark/light CSS toggle
-   (mantenido — se usa en Contact con la foto)
-   ────────────────────────────────────────────── */
+/* --- Utilidad: Cambio de imagen dark/light --- */
 .img-dark  { opacity: 1; pointer-events: auto;  transition: opacity 0.3s ease; }
 .img-light { opacity: 0; pointer-events: none;  transition: opacity 0.3s ease; }
 
 [data-theme="light"] .img-dark  { opacity: 0; pointer-events: none; }
 [data-theme="light"] .img-light { opacity: 1; pointer-events: auto; }
 
-/* ──────────────────────────────────────────────
-   Utilidad: Scroll reveal con efecto de corte
-   tipo cortina de cine — clip-path desde el
-   centro hacia los lados al entrar en viewport.
-   Activado por cut.ts vía IntersectionObserver.
-
-   Patrón "no-js / js":
-   - Sin JS: <html> nunca tiene la clase .js →
-     .cut-section .wrap NO tiene opacity:0 ni
-     clip-path → el contenido es siempre visible.
-   - Con JS: el script inline en Layout.astro añade
-     .js a <html> antes del primer paint → las
-     secciones arrancan ocultas y cut.ts las revela.
-   ────────────────────────────────────────────── */
+/* --- Animaciones de scroll (cortina) --- */
 .js .cut-section .wrap {
   clip-path: inset(0 50% 0 50%);
   opacity: 0;
@@ -152,7 +118,7 @@ select {
     opacity   0.5s ease;
 }
 
-/* Variantes direccionales — cada sección entra desde un lado distinto */
+/* Variantes direccionales */
 .js [data-reveal-dir="left"] .wrap   { clip-path: inset(0 0 0 100%); }
 .js [data-reveal-dir="right"] .wrap  { clip-path: inset(0 100% 0 0); }
 .js [data-reveal-dir="bottom"] .wrap { clip-path: inset(100% 0 0 0); }
@@ -162,26 +128,16 @@ select {
   opacity: 1;
 }
 
-/* ──────────────────────────────────────────────
-   Accesibilidad: focus-visible global
-   Elimina el cursor custom anterior — recuperar
-   el estado de foco visible en todos los
-   elementos interactivos.
-   ────────────────────────────────────────────── */
+/* --- Accesibilidad: Foco visible --- */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* rippleOut eliminado — HeroWaves ahora usa SVG stroke-dashoffset */
 
-/* .dot-pulse eliminado — la clase ya no se usa en ningún componente */
 
-/* ──────────────────────────────────────────────
-   Keyframe — fade-in-up ligero para el hero
-   (entrada inicial, no scroll reveal)
-   ────────────────────────────────────────────── */
+/* --- Animación de entrada inicial --- */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0);    }
@@ -191,12 +147,7 @@ select {
   animation: fadeInUp 0.6s ease both;
 }
 
-/* ──────────────────────────────────────────────
-   Accesibilidad: reduced motion
-   Desactiva las animaciones cosméticas para
-   usuarios que prefieren movimiento reducido.
-   También evita el destello opacity:0 inicial.
-   ────────────────────────────────────────────── */
+/* --- Accesibilidad: Reducir animaciones --- */
 @media (prefers-reduced-motion: reduce) {
   .fade-in-up {
     animation: none;

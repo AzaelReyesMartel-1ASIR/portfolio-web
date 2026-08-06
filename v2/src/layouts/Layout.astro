@@ -25,8 +25,7 @@ import "../styles/global.css";
 <html lang={lang}>
     <head>
         <meta charset="utf-8" />
-        <!-- Progressive enhancement: add .js class ASAP so .js .cut-section can gate hidden state.
-             Without JS this never runs → sections are always visible (no opacity:0 trap). -->
+        <!-- Clase .js para animaciones iniciales: evita que el contenido se oculte sin JS -->
         <script is:inline>document.documentElement.classList.add('js');</script>
         <script is:inline>
             const savedY = sessionStorage.getItem("langLockY");
@@ -51,35 +50,35 @@ import "../styles/global.css";
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
         <title>{title}</title>
         <link rel="preload" href="/fonts/Fraunces-500.woff2" as="font" type="font/woff2" crossorigin />
         <ViewTransitions />
 
-        <!-- Three.js + Vanta NET — Loaded dynamically on user interaction -->
+        <!-- Animación de fondo (carga diferida) -->
 
         <noscript>
             <style>
-                /* Instantly show all reveal elements since scroll scripts won't run */
+                /* Mostrar todo el contenido si falla el JS */
                 .reveal {
                     opacity: 1 !important;
                     transform: none !important;
                 }
-                /* Hero fade-in-up: skip animation so content is immediately visible */
+                /* Evitar parpadeos en animaciones */
                 .fade-in-up {
                     animation: none !important;
                     opacity: 1 !important;
                     transform: none !important;
                 }
-                /* Disable pulsing dot animation (purely cosmetic) */
+
                 .dot-pulse {
                     animation: none !important;
                 }
-                /* Hide JS-dependent interactive contact form since it can't execute fetch */
+
                 #contact-form {
                     display: none !important;
                 }
-                /* Disable back-to-top button */
+
                 #back-to-top {
                     display: none !important;
                 }
@@ -91,7 +90,7 @@ import "../styles/global.css";
     </head>
     <body>
         <a href="#main-content" class="skip-link font-mono">{t('nav.skip')}</a>
-        <!-- Apply theme before first paint to prevent FOUC -->
+        <!-- Aplicar tema antes de renderizar para evitar parpadeos -->
         <script is:inline>
             (function () {
                 var stored = localStorage.getItem("theme");
@@ -112,12 +111,12 @@ import "../styles/global.css";
                 }
             })();
         </script>
-        <div class="noise-bg noise-dark" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdhJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC42NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNhKScgb3BhY2l0eT0nMC4xNScvPjwvc3ZnPg==');"></div>
-        <div class="noise-bg noise-light" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdiJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNiKScgb3BhY2l0eT0nMC4xMicvPjwvc3ZnPg==');"></div>
+        <div class="noise-bg noise-dark" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdhJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMS41JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI2EpJyBvcGFjaXR5PScwLjA1Jy8+PC9zdmc+');"></div>
+        <div class="noise-bg noise-light" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSdiJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMS4yJyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nbWF0cml4JyB2YWx1ZXM9JzAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAwIDAgIDEgMCAwIDAgMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNiKScgb3BhY2l0eT0nMC4xNScvPjwvc3ZnPg==');"></div>
         <Header />
         <slot />
         <Footer />
-        <!-- Back to top: visibility driven by JS (opacity + transform transition) -->
+        <!-- Botón volver arriba -->
         <button
             id="back-to-top"
             type="button"
@@ -141,7 +140,7 @@ import "../styles/global.css";
             </svg>
         </button>
 
-        <!-- Scripts limpiados (Vanta.js y dependencias de cursor removidas) -->
+
 
         <script>
             import { initHeader } from "../scripts/header.ts";
@@ -155,7 +154,7 @@ import "../styles/global.css";
         </script>
 
         <style>
-            /* Dark mode (default) */
+            /* Tema oscuro por defecto */
             .btt-btn {
                 background: var(--bg-alt);
                 border-color: var(--line);
@@ -171,7 +170,7 @@ import "../styles/global.css";
                     0 10px 28px rgba(0, 0, 0, 0.4);
             }
 
-            /* Light mode */
+            /* Tema claro */
             :global([data-theme="light"]) .btt-btn {
                 background: var(--bg);
                 border-color: var(--line);
@@ -188,7 +187,7 @@ import "../styles/global.css";
                     0 6px 20px rgba(0, 0, 0, 0.1);
             }
 
-            /* ── skip link styling ── */
+            /* Estilos para el skip link (accesibilidad) */
             .skip-link {
                 position: fixed;
                 top: 1rem;
@@ -232,7 +231,7 @@ import "../styles/global.css";
                     0 12px 32px rgba(0, 0, 0, 0.12);
             }
         </style>
-        <!-- Kill-switch: desactiva efectos GPU pesados cuando devicePixelRatio > 1.5 (zoom o pantalla HiDPI) -->
+        <!-- Desactivar animaciones en pantallas de alta densidad -->
         <script is:inline>
             (function () {
                 function checkZoom() {
@@ -249,7 +248,7 @@ import "../styles/global.css";
     </body>
 </html>
 <style is:global>
-    /* Efecto premium de grano/ruido de fondo en toda la web */
+    /* Ruido de fondo */
     .noise-bg {
         position: fixed;
         inset: 0;
@@ -257,16 +256,16 @@ import "../styles/global.css";
         pointer-events: none;
     }
     
-    /* El ruido oscuro se muestra por defecto */
+    /* Ruido oscuro visible por defecto */
     .noise-dark {
         display: block;
     }
-    /* El ruido claro está oculto por defecto */
+    /* Ruido claro oculto por defecto */
     .noise-light {
         display: none;
     }
 
-    /* Cuando el tema es light, invertimos la visibilidad */
+    /* Invertir visibilidad en tema claro */
     :global([data-theme="light"]) .noise-dark {
         display: none !important;
     }
