@@ -2,12 +2,12 @@ export type TimelineNodeType = "education" | "experience" | "certification";
 
 export interface TimelineItem {
   id:
+    | "ia-bigdata-2026-2027"
     | "bitbox-fullstack-qa-2026"
     | "daw-2024-2026"
     | "empire-webdev-2025"
     | "cloud-canary-sysadmin-2024"
     | "asir-2022-2024"
-    | "certifications-active";
   yearLabel: string;
   role: string;
   period: string;
@@ -17,13 +17,23 @@ export interface TimelineItem {
 }
 
 export const TIMELINE_ITEMS: readonly TimelineItem[] = [
+
+  {
+    id: "ia-bigdata-2026-2027",
+    yearLabel: "2026–2027",
+    role: "Especialización en IA y Big Data",
+    period: "En curso · clases de tarde",
+    organization: "CIFP Villa de Agüimes",
+    details: ["IA y Big Data", "AWS Cloud Foundations", "Python"],
+    nodeType: "education",
+  },
   {
     id: "bitbox-fullstack-qa-2026",
     yearLabel: "2026",
-    role: "Full Stack Developer & QA",
+    role: "Prácticas de Desarrollo Web",
     period: "Ene–Abr",
     organization: "Bitbox SL",
-    details: ["PHP/Laravel", "Vue.js", "N-Tier Arch", "Docker", "AWS"],
+    details: ["Proyecto legacy", "Entornos", "GitLab y Jira", "Depuración básica"],
     nodeType: "experience",
   },
   {
@@ -38,19 +48,19 @@ export const TIMELINE_ITEMS: readonly TimelineItem[] = [
   {
     id: "empire-webdev-2025",
     yearLabel: "2025",
-    role: "Desarrollador Web",
+    role: "Prácticas de SEO y webs con WordPress",
     period: "May–Jun",
     organization: "Empire Systems",
-    details: ["SEO On-Page", "Accesibilidad UX", "Refactorización"],
+    details: ["SEO con apoyo de IA", "Plantilla WordPress"],
     nodeType: "experience",
   },
   {
     id: "cloud-canary-sysadmin-2024",
     yearLabel: "2024",
-    role: "SysAdmin & Soporte IT",
+    role: "Prácticas de soporte y sistemas",
     period: "Mar–May",
     organization: "Cloud Canary Services",
-    details: ["Auditorías preventivas HW", "Troubleshooting", "BIOS"],
+    details: ["Incidencias", "Equipos y memoria", "Servidores, PC y BIOS"],
     nodeType: "experience",
   },
   {
@@ -61,14 +71,5 @@ export const TIMELINE_ITEMS: readonly TimelineItem[] = [
     organization: "CIFP Villa de Agüimes",
     details: [],
     nodeType: "education",
-  },
-  {
-    id: "certifications-active",
-    yearLabel: "ACTIVO",
-    role: "Certificaciones y Formación Continua",
-    period: "En curso",
-    organization: "Actualización profesional permanente",
-    details: ["Espacio preparado para inyectar cursos de verano"],
-    nodeType: "certification",
   },
 ] as const;
