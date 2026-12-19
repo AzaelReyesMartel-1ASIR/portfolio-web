@@ -4,21 +4,22 @@ import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Stack en producción — verificable en entrevista
+// Con lo que he trabajado — verificable en entrevista
 const productionStack = [
-  { cat: lang === "es" ? "Backend" : "Backend",    items: "Laravel 11, PHP 8" },
-  { cat: "Base de datos",                           items: "PostgreSQL, MySQL" },
-  { cat: lang === "es" ? "Sistemas" : "Systems",   items: "Linux (Ubuntu/Debian), Docker, Nginx" },
-  { cat: lang === "es" ? "Cloud" : "Cloud",        items: "AWS EC2, Cloudflare Workers / D1" },
-  { cat: "Frontend",                                items: "Astro, React, Tailwind CSS" },
-  { cat: lang === "es" ? "Control" : "Version ctrl", items: "Git, GitHub, GitLab" },
-  { cat: lang === "es" ? "Testing" : "Testing",    items: "Selenium, Cypress, Postman" },
-  { cat: lang === "es" ? "Scripting" : "Scripting", items: "Bash, Python (básico)" },
+  { cat: lang === "es" ? "Sistemas" : "Systems", items: lang === "es" ? "Linux, Docker, soporte de equipos, redes" : "Linux, Docker, computer support, networks" },
+  { cat: "Web", items: "HTML, CSS, JavaScript, Astro, Tailwind CSS" },
+  { cat: "Backend", items: "PHP, Laravel, APIs, Stripe" },
+  { cat: lang === "es" ? "Datos" : "Data", items: lang === "es" ? "SQL (nivel medio), PostgreSQL con DBeaver, importación de datos desde APIs" : "SQL (intermediate), PostgreSQL with DBeaver, data imports from APIs" },
+  { cat: lang === "es" ? "Despliegue" : "Deployment", items: "Git, GitHub, GitLab, Jira, Cloudflare Pages/Workers/D1, Netlify, OVHcloud, DNS" },
+  { cat: lang === "es" ? "Negocio digital" : "Digital business", items: "SEO, Google Ads, Google Business, GTM/GA4" },
 ] as const;
 
 // Aprendizaje activo — honesto, separado
 const learningStack = [
-  { item: "Java", note: lang === "es" ? "Fundamentos de POO — objetivo: Spring Boot" : "OOP fundamentals — target: Spring Boot" },
+  { item: lang === "es" ? "IA y Big Data" : "AI and Big Data", note: lang === "es" ? "Especialización en curso: datos, modelos y proyectos propios" : "Specialisation in progress: data, models and personal projects" },
+  { item: "Python", note: lang === "es" ? "Refuerzo activo para datos e IA" : "Active reinforcement for data and AI" },
+  { item: "AWS", note: lang === "es" ? "Conceptos y práctica guiada; objetivo: certificación" : "Concepts and guided practice; goal: certification" },
+  { item: "Java", note: lang === "es" ? "Fundamentos practicados por mi cuenta; en pausa" : "Fundamentals practised on my own; on pause" },
 ] as const;
 ---
 
@@ -37,7 +38,7 @@ const learningStack = [
     <!-- Bloque producción -->
     <div class="stack-block">
       <div class="stack-block-label" role="heading" aria-level={3}>
-        {lang === "es" ? "/** Stack en producción */" : "/** Production stack */"}
+        {lang === "es" ? "/** Con lo que he trabajado */" : "/** What I have worked with */"}
       </div>
       <div class="stack-list" role="list">
         {productionStack.map(({ cat, items }) => (
@@ -67,8 +68,8 @@ const learningStack = [
       </div>
       <p class="learning-disclaimer">
         {lang === "es"
-          ? "Tecnologías listadas aquí no son equivalentes al stack de producción — están en refuerzo activo y no se presentan como experiencia consolidada."
-          : "Technologies listed here are not equivalent to the production stack — they are under active reinforcement and are not presented as consolidated experience."}
+          ? "Las tecnologías de este bloque están en aprendizaje o refuerzo y no se presentan como experiencia consolidada."
+          : "The technologies in this block are in learning or reinforcement and are not presented as consolidated experience."}
       </p>
     </div>
 
