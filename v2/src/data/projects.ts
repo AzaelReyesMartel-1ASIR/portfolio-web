@@ -12,72 +12,47 @@ export interface ProjectItem {
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: "caso-estudio-00",
-    number: "00",
-    title: "Caso de estudio: Gabinete La Buena Suerte",
-    isCaseStudy: true,
+    id: "aza-personal",
+    number: "01",
+    title: "AZA Personal — app de hábitos sin conexión",
     description:
-      "Web desde cero para Juan Medina (Gabinete La Buena Suerte): SEO técnico, Google Ads y corrección de un bug de tracking CSP que bloqueaba las conversiones. Lighthouse 100/100/100/100. Entre los primeros resultados de Google Maps buscando «gabinete tarot». Google Business Profile con 32 reseñas a 5.0.",
+      "Mi app personal para seguir hábitos sin internet, en PC y en camino al móvil: registro completo o mínimo en días difíciles, historial, metas, lectura y sueño, con copia de seguridad exportable. Partí de mi propio Calc y mi diseño, la uso a diario y está en uso y mejora continua.",
     descriptionEn:
-      "Website from scratch for Juan Medina (Gabinete La Buena Suerte): technical SEO, Google Ads and fix of a CSP tracking bug that was silently blocking conversions. Lighthouse 100/100/100/100. Among the top Google Maps results searching «gabinete tarot». Google Business Profile with 32 reviews at 5.0.",
-    details:
-      "Desarrollo completo en HTML, CSS y JavaScript puros — sin frameworks. Optimización a Lighthouse 100/100/100/100, configuración de Google Ads (Smart Campaign) desde cero, y diagnóstico de un problema real de tracking (conflicto gtag + CSP) que bloqueaba las conversiones — corregido con antes/después verificable. Reclamación de directorios NAP en curso.",
-    stack: ["HTML", "CSS", "JavaScript", "SEO técnico", "Google Ads", "Lighthouse 100/100/100/100"],
-    link: "/proyectos/gabinete-la-buena-suerte",
+      "My personal offline habit-tracking app, on PC and heading to mobile: full or minimum check-ins on hard days, history, goals, reading and sleep, with an exportable backup. I started from my own spreadsheet and design, I use it daily, and it is in use and continuous improvement.",
+    stack: ["JavaScript", "Electron", "Capacitor", "Sin conexión", "Datos locales"],
+    link: null,
   },
   {
-    id: "lotusblack-ecommerce",
-    number: "01",
-    title: "Lotusblack E-commerce",
+    id: "negocio-local",
+    number: "02",
+    title: "Web de un negocio local real",
     description:
-      "E-commerce fullstack desplegado con arquitectura real de producción, CI/CD y contenedores.",
+      "Web hecha desde cero con HTML, CSS y JavaScript y mantenida por mí: dominio y DNS, despliegue en OVHcloud/Netlify, Google Ads, GTM/GA4 con conversiones y SEO local. Incluido diagnosticar y corregir un bug de CSP que bloqueaba el tracking.",
     descriptionEn:
-      "Fullstack e-commerce deployed with real production architecture, CI/CD, and containers.",
-    stack: ["Laravel", "React", "Docker", "AWS EC2", "PostgreSQL"],
+      "Website built from scratch with HTML, CSS and JavaScript and maintained by me: domain and DNS, deployment on OVHcloud/Netlify, Google Ads, GTM/GA4 with conversions and local SEO. Including diagnosing and fixing a CSP bug that was blocking tracking.",
+    stack: ["HTML", "CSS", "JavaScript", "Google Ads", "GTM/GA4", "SEO local"],
+    link: null,
+  },
+  {
+    id: "plataforma-magic-daw",
+    number: "03",
+    title: "Plataforma de cartas Magic — proyecto final de DAW",
+    description:
+      "Proyecto final de DAW con apoyo de IA: carrito con control de stock ante compras simultáneas, chat privado en tiempo real con verificación de permisos, importación de datos de cartas desde una API a nuestra base de datos, Stripe y despliegue en AWS con Docker.",
+    descriptionEn:
+      "Final DAW project built with AI support: cart with stock control for simultaneous purchases, private real-time chat with permission checks, card data imported from an API into our database, Stripe, and deployment on AWS with Docker.",
+    stack: ["Laravel", "PostgreSQL", "Docker", "AWS", "Stripe"],
     link: "https://github.com/ItsBreo/tienda-magic",
   },
   {
-    id: "zero-trust-edge",
-    number: "02",
-    title: "Zero-Trust Edge API",
-    description:
-      "API Gateway Serverless en el Edge. Protegida por JWT efímeros, políticas WAF y mitigación SQLi por diseño.",
-    descriptionEn:
-      "Serverless API Gateway at the Edge. Protected by ephemeral JWTs, WAF policies, and SQLi mitigation by design.",
-    stack: ["Cloudflare Workers", "Hono.js", "D1 SQLite"],
-    link: "https://github.com/AzaelReyesMartel-1ASIR", 
-  },
-  {
-    id: "openbio-waas",
-    number: "03",
-    title: "OpenBio & WaaS Console",
-    description:
-      "Plataforma Link-in-Bio con panel de administración privado. Drag & Drop nativo y estado optimista.",
-    descriptionEn:
-      "Link-in-Bio platform with private admin panel. Native Drag & Drop and optimistic state.",
-    stack: ["React 19", "Zustand", "TailwindCSS"],
-    link: "https://github.com/AzaelReyesMartel-1ASIR/dashboard-waas",
-  },
-  {
-    id: "portfolio-web",
+    id: "openbio-cloudflare",
     number: "04",
-    title: "Portfolio Profesional",
+    title: "Openbio propio con Cloudflare",
     description:
-      "Portfolio personal orientado a conversión con foco en backend, sistemas y despliegue.",
+      "Proyecto propio tipo openbio, hecho con ayuda de IA y encendido sin coste con Cloudflare Pages, Workers y D1. El formulario de contacto de esta web llega a mi servidor de Discord mediante una API.",
     descriptionEn:
-      "Conversion-oriented personal portfolio focused on backend, systems, and deployment.",
-    stack: ["Astro", "TypeScript", "Tailwind CSS"],
-    link: "https://github.com/AzaelReyesMartel-1ASIR/portfolio-web",
-  },
-  {
-    id: "shopping-cart-e2e",
-    number: "05",
-    title: "Carrito & E2E Testing",
-    description:
-      "Aplicación de carrito con cobertura de pruebas end-to-end y enfoque en QA automatizado.",
-    descriptionEn:
-      "Shopping cart application with end-to-end testing coverage and automated QA focus.",
-    stack: ["JavaScript", "Selenium", "QA"],
-    link: "https://github.com/AzaelReyesMartel-1ASIR/shopping-cart-js",
+      "My own openbio-style project, built with AI help and running at no cost on Cloudflare Pages, Workers and D1. This site's contact form reaches my Discord server through an API.",
+    stack: ["Cloudflare Pages", "Workers", "D1", "JavaScript"],
+    link: null,
   },
 ] as const;

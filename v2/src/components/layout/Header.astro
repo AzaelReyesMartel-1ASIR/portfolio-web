@@ -74,11 +74,6 @@ const navItems: NavItem[] = [
                 <a href={item.href} class="header-link">
                   {item.label}
                 </a>
-                <div class="nav-dropdown">
-                  <a href={`/${lang === "es" ? "" : lang + "/"}proyectos/gabinete-la-buena-suerte`} class="nav-dropdown-cta">
-                    {lang === 'es' ? '✦ Caso Real' : '✦ Case Study'}
-                  </a>
-                </div>
               </div>
             );
           }
@@ -266,15 +261,6 @@ const navItems: NavItem[] = [
             >
               {item.label}
             </a>
-            {item.label === t("nav.projects") && (
-              <a
-                href={`/${lang === "es" ? "" : lang + "/"}proyectos/gabinete-la-buena-suerte`}
-                class="mobile-menu-link inline-flex w-full rounded-md px-3 py-2 pl-7 font-mono text-sm transition-colors duration-200"
-                style="color: var(--accent);"
-              >
-                ↳ {lang === 'es' ? 'Caso Real' : 'Case Study'}
-              </a>
-            )}
           </li>
         ))
       }
